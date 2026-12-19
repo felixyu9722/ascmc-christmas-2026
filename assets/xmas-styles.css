@@ -1046,20 +1046,45 @@ img {
   color: var(--muted);
 }
 
-/* Scheme A: Prominent Christmas Thanksgiving Worship Banner beneath Countdown */
+/* Scheme A: Alternating 2-Column Christmas Thanksgiving Worship Card (Text Left + Nativity Right) */
 .service-banner {
   position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 0;
   width: 100%;
-  max-width: 100%;
   margin: 1.65rem auto 0;
-  padding: clamp(1.4rem, 3.2vw, 2rem) clamp(1.2rem, 3.5vw, 2.4rem);
   border-radius: 18px;
   background-color: var(--surface);
   border: 1.5px solid var(--gold);
-  outline: 1px solid var(--border);
-  outline-offset: -7px;
   box-shadow: var(--shadow-soft);
-  text-align: center;
+  overflow: hidden;
+  text-align: left;
+}
+
+.service-body {
+  padding: clamp(1.35rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.service-visual {
+  position: relative;
+  min-height: 280px;
+  background-color: #16294A;
+  overflow: hidden;
+}
+
+.service-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  display: block;
 }
 
 [data-theme="dark"] .service-banner,
@@ -1122,9 +1147,8 @@ img {
 }
 
 .service-desc {
-  margin: 0 auto 1.15rem;
-  max-width: 56ch;
-  font-size: clamp(0.96rem, 2.1vw, 1.06rem);
+  margin: 0 0 1.15rem;
+  font-size: clamp(0.95rem, 2.1vw, 1.04rem);
   font-weight: 500;
   color: var(--text);
 }
@@ -1133,8 +1157,27 @@ img {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
+  justify-content: flex-start;
+  gap: 0.55rem;
+}
+
+@media (max-width: 780px) {
+  .service-banner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .service-visual {
+    order: -1;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+  .service-body {
+    align-items: center;
+    padding: 1.35rem 1.15rem;
+  }
+  .service-actions {
+    justify-content: center;
+  }
 }
 
 /* Homepage 3 Song Preview Cards */
@@ -1468,8 +1511,7 @@ img {
     padding: 0.7rem 0.25rem;
   }
   .service-banner {
-    outline-offset: -5px;
-    padding: 1.25rem 0.95rem;
+    margin-top: 1.3rem;
   }
   .bank-box {
     padding: 0.65rem 0.75rem;
