@@ -67,10 +67,10 @@
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
   }
 
-  /* 4. Live Countdown to 2026-12-25 00:00 MYT */
+  /* 4. Live Countdown to 2026-12-25 11:00 AM MYT (Christmas Thanksgiving Service) */
   const cdGrid = document.getElementById("countdown-grid");
   if (cdGrid) {
-    const targetMs = new Date("2026-12-25T00:00:00+08:00").getTime();
+    const targetMs = new Date("2026-12-25T11:00:00+08:00").getTime();
     const dEl = document.getElementById("cd-days");
     const hEl = document.getElementById("cd-hours");
     const mEl = document.getElementById("cd-mins");
@@ -81,7 +81,7 @@
       const now = Date.now();
       const diff = targetMs - now;
       if (diff <= 0) {
-        if (lbl) lbl.textContent = "普世欢腾！2026 圣诞节快乐 · 以马内利";
+        if (lbl) lbl.textContent = "普世欢腾！2026 圣诞感恩崇拜 · 愿主平安与您同在";
         if (dEl) dEl.textContent = "0";
         if (hEl) hEl.textContent = "00";
         if (mEl) mEl.textContent = "00";
@@ -149,6 +149,42 @@
       const a = document.createElement("a");
       a.href = url;
       a.download = "ASCMC_2026_AmanCentral_圣诞报佳音.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1200);
+    });
+  }
+
+  const serviceCalBtn = document.getElementById("btn-add-service-cal");
+  if (serviceCalBtn) {
+    serviceCalBtn.addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//ASCMC//Christmas 2026//ZH",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "UID:ascmc-service-20261225@ascmc-christmas-2026.vercel.app",
+        "DTSTAMP:20261219T144500Z",
+        "DTSTART:20261225T030000Z",
+        "DTEND:20261225T043000Z",
+        "SUMMARY:ASCMC 2026 圣诞感恩崇拜",
+        "LOCATION:Alor Setar Chinese Methodist Church, 36-A Lebuhraya Darul Aman, 05100 Alor Setar, Kedah",
+        "DESCRIPTION:亚罗士打华人卫理公会（ASCMC）2026年圣诞感恩崇拜，早上 11:00 AM。诚邀弟兄姐妹与亲友一同出席！",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT60M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:提醒：今早 11:00 AM 亚罗士打华人卫理公会圣诞感恩崇拜！",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ASCMC_2026_圣诞感恩崇拜_11AM.ics";
       document.body.appendChild(a);
       a.click();
       a.remove();

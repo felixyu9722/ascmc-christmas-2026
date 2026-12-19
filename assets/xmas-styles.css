@@ -1045,6 +1045,95 @@ img {
   color: var(--muted);
 }
 
+/* Scheme A: Prominent Christmas Thanksgiving Worship Banner beneath Countdown */
+.service-banner {
+  position: relative;
+  max-width: 680px;
+  margin: 1.5rem auto 0;
+  padding: clamp(1.35rem, 3.2vw, 1.9rem) clamp(1.1rem, 3.2vw, 2rem);
+  border-radius: 18px;
+  background-color: var(--surface);
+  border: 2px solid var(--gold);
+  outline: 1px solid var(--border);
+  outline-offset: -7px;
+  box-shadow: 0 14px 36px rgba(22, 68, 56, 0.11);
+  text-align: center;
+}
+
+[data-theme="dark"] .service-banner,
+[data-theme="snow"] .service-banner {
+  background: linear-gradient(180deg, rgba(22, 42, 74, 0.96) 0%, rgba(14, 28, 52, 0.98) 100%);
+  box-shadow: 0 16px 42px rgba(2, 10, 26, 0.55), 0 0 28px rgba(242, 210, 139, 0.12);
+}
+
+.snow-cap-banner {
+  top: -8px;
+  left: 28px;
+  right: 28px;
+  height: 15px;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 20' preserveAspectRatio='none'%3E%3Cpath d='M0,16 C22,5 52,4 82,12 C112,2 152,1 186,11 C216,3 256,2 288,12 C320,4 358,4 390,12 C402,9 412,11 420,16 C392,19 348,18 308,17 C264,20 218,18 176,17 C132,20 82,18 42,17 C18,18 6,18 0,16 Z' fill='%23F4F9FF' fill-opacity='0.94'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 2px 4px rgba(4, 14, 30, 0.42));
+}
+
+.service-badge {
+  display: inline-block;
+  padding: 0.24rem 0.85rem;
+  border-radius: 999px;
+  background-color: var(--primary-bg);
+  color: var(--primary-fg);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.7rem;
+}
+
+.service-datetime {
+  margin: 0;
+  font-size: clamp(1rem, 2.5vw, 1.24rem);
+  font-weight: 700;
+  color: var(--heading);
+  letter-spacing: 0.02em;
+}
+
+.service-time-hl {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+[data-theme="dark"] .service-time-hl,
+[data-theme="snow"] .service-time-hl {
+  color: #F5CE75;
+}
+
+.service-title {
+  margin: 0.28rem 0 0.45rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4.4vw, 2.35rem);
+  font-weight: 700;
+  color: var(--heading);
+  line-height: 1.18;
+  letter-spacing: 0.06em;
+}
+
+.service-desc {
+  margin: 0 auto 1.1rem;
+  max-width: 44ch;
+  font-size: clamp(0.95rem, 2.1vw, 1.06rem);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
 /* Homepage 3 Song Preview Cards */
 .song-preview-grid {
   display: grid;
