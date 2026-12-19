@@ -1096,6 +1096,132 @@ img {
   color: var(--accent);
 }
 
+/* ==================== Aman Central Event Preview Card ==================== */
+.event-card {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  gap: 0;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.event-visual {
+  position: relative;
+  min-height: 280px;
+  background-color: #FAF6EF;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .event-visual,
+[data-theme="snow"] .event-visual {
+  background-color: #0B1526;
+}
+
+.event-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  transition: opacity 460ms var(--ease);
+}
+
+.event-img-light { opacity: 1; }
+.event-img-dark { opacity: 0; }
+
+[data-theme="dark"] .event-img-light,
+[data-theme="snow"] .event-img-light { opacity: 0; }
+[data-theme="dark"] .event-img-dark,
+[data-theme="snow"] .event-img-dark { opacity: 1; }
+
+.event-body {
+  padding: clamp(1.3rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.event-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.22rem 0.72rem;
+  border-radius: 999px;
+  background-color: var(--surface-tint);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.65rem;
+}
+
+.event-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.42rem, 2.8vw, 1.82rem);
+  color: var(--heading);
+  line-height: 1.25;
+}
+
+.event-countdown {
+  margin: 0.35rem 0 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.event-meta-list {
+  list-style: none;
+  margin: 0 0 0.8rem;
+  padding: 0;
+  display: grid;
+  gap: 0.42rem;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.event-meta-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.event-ico {
+  flex-shrink: 0;
+  line-height: 1.5;
+}
+
+.event-note {
+  margin: 0 0 1.15rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.event-btn {
+  padding: 0.56rem 1.05rem;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 780px) {
+  .event-card {
+    grid-template-columns: 1fr;
+  }
+  .event-visual {
+    aspect-ratio: 1035 / 710;
+    min-height: 0;
+  }
+}
+
 /* Map */
 .map-grid {
   display: grid;

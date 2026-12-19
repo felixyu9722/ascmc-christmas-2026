@@ -97,6 +97,65 @@
     window.setInterval(tick, 1000);
   }
 
+  /* 4b. Aman Central Caroling Mini Countdown & One-Click Calendar Reminder (.ics) */
+  const carolCd = document.getElementById("carol-countdown");
+  if (carolCd) {
+    const carolStartMs = new Date("2026-12-23T20:00:00+08:00").getTime();
+    const carolEndMs = new Date("2026-12-23T21:00:00+08:00").getTime();
+    const updateCarolCd = () => {
+      const now = Date.now();
+      if (now >= carolEndMs) {
+        carolCd.textContent = "感恩圆满完成！感谢弟兄姐妹与亲友同来欢庆 🎶";
+      } else if (now >= carolStartMs) {
+        carolCd.textContent = "🎶 献唱正在 Aman Central 中央大厅进行中！欢迎前来聆听";
+      } else {
+        const diff = carolStartMs - now;
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        carolCd.textContent = `距离报佳音献唱还有 ${d} 天 ${h} 小时 ${m} 分钟`;
+      }
+    };
+    updateCarolCd();
+    window.setInterval(updateCarolCd, 30000);
+  }
+
+  const calBtn = document.getElementById("btn-add-calendar");
+  if (calBtn) {
+    calBtn.addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//ASCMC//Christmas 2026//ZH",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        "UID:ascmc-caroling-20261223@ascmc-christmas-2026.vercel.app",
+        "DTSTAMP:20261219T120000Z",
+        "DTSTART:20261223T120000Z",
+        "DTEND:20261223T130000Z",
+        "SUMMARY:ASCMC 圣诞报佳音诗班献唱（Aman Central）",
+        "LOCATION:Aman Central Central Atrium, Alor Setar, Kedah, Malaysia",
+        "DESCRIPTION:亚罗士打华人卫理公会（ASCMC）2026年圣诞报佳音献唱！大字歌本：https://ascmc-christmas-2026.vercel.app/choir.html",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT60M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:提醒：今晚 8:00 PM ASCMC 在 Aman Central 圣诞报佳音献唱！",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ASCMC_2026_AmanCentral_圣诞报佳音.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1200);
+    });
+  }
+
   /* 5. Layered Parallax Relief Effect (Mouse on Desktop + Scroll on Mobile) */
   const heroSection = document.getElementById("hero-section");
   const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
