@@ -68,6 +68,9 @@
   }
 
   /* 4. Live Countdown to 2026-12-25 11:00 AM MYT (Christmas Thanksgiving Service) */
+  const i18n = window.ASCMC_I18N;
+  const isEn = () => Boolean(i18n && i18n.getLang() === "en");
+
   const cdGrid = document.getElementById("countdown-grid");
   if (cdGrid) {
     const targetMs = new Date("2026-12-25T11:00:00+08:00").getTime();
@@ -81,7 +84,7 @@
       const now = Date.now();
       const diff = targetMs - now;
       if (diff <= 0) {
-        if (lbl) lbl.textContent = "普世欢腾！2026 圣诞感恩崇拜 · 愿主平安与您同在";
+        if (lbl) lbl.textContent = isEn() ? i18n.t("cd.done") : "普世欢腾！2026 圣诞感恩崇拜 · 愿主平安与您同在";
         if (dEl) dEl.textContent = "0";
         if (hEl) hEl.textContent = "00";
         if (mEl) mEl.textContent = "00";
@@ -105,19 +108,22 @@
     const updateCarolCd = () => {
       const now = Date.now();
       if (now >= carolEndMs) {
-        carolCd.textContent = "感恩圆满完成！感谢弟兄姐妹与亲友同来欢庆 🎶";
+        carolCd.textContent = isEn() ? i18n.t("ev.cdDone") : "感恩圆满完成！感谢弟兄姐妹与亲友同来欢庆 🎶";
       } else if (now >= carolStartMs) {
-        carolCd.textContent = "🎶 献唱正在 Aman Central 中央大厅进行中！欢迎前来聆听";
+        carolCd.textContent = isEn() ? i18n.t("ev.cdLive") : "🎶 献唱正在 Aman Central 中央大厅进行中！欢迎前来聆听";
       } else {
         const diff = carolStartMs - now;
         const d = Math.floor(diff / 86400000);
         const h = Math.floor((diff % 86400000) / 3600000);
         const m = Math.floor((diff % 3600000) / 60000);
-        carolCd.textContent = `距离报佳音献唱还有 ${d} 天 ${h} 小时 ${m} 分钟`;
+        carolCd.textContent = isEn()
+          ? i18n.t("ev.cdPrefix").replace("{d}", d).replace("{h}", h).replace("{m}", m)
+          : `距离报佳音献唱还有 ${d} 天 ${h} 小时 ${m} 分钟`;
       }
     };
     updateCarolCd();
     window.setInterval(updateCarolCd, 30000);
+    if (i18n) i18n.onChange(updateCarolCd);
   }
 
   const calBtn = document.getElementById("btn-add-calendar");
@@ -504,11 +510,17 @@
 
   let soundEnabled = true;
   if (soundBtn) {
+    const syncSoundLabel = () => {
+      if (!soundLabel) return;
+      if (soundEnabled) soundLabel.textContent = isEn() ? i18n.t("sound.on") : "铃声已开";
+      else soundLabel.textContent = isEn() ? i18n.t("sound.off") : "已静音";
+    };
     soundBtn.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
       soundBtn.setAttribute("aria-pressed", String(soundEnabled));
-      if (soundLabel) soundLabel.textContent = soundEnabled ? "铃声已开" : "已静音";
+      syncSoundLabel();
     });
+    if (i18n) i18n.onChange(syncSoundLabel);
   }
 
   // Gentle synthesized music-box chime using Web Audio API (no external MP3 needed)
@@ -675,21 +687,33 @@
       });
     }
 
+    const syncTreeCopy = () => {
+      if (treeModeIdx < 0) {
+        if (treeHint) treeHint.textContent = isEn() ? i18n.t("hero.hint") : "点我点灯 ✨";
+        if (treeLabel) treeLabel.textContent = isEn() ? i18n.t("hero.statusDefault") : "轻点左侧圣诞树，切换 5 种圣诞灯饰与祝福效果";
+        return;
+      }
+      const mode = TREE_MODES[treeModeIdx];
+      const name = isEn() ? i18n.t(`tree.${treeModeIdx}.name`) : mode.name;
+      if (treeHint) treeHint.textContent = isEn() ? i18n.t("hero.hintCount").replace("{n}", treeModeIdx + 1) : `切换效果 (${treeModeIdx + 1}/5)`;
+      if (treeLabel) treeLabel.textContent = isEn() ? i18n.t("hero.statusActive").replace("{name}", name) : `当前灯饰：${name}（再点圣诞树可继续切换）`;
+    };
+    if (i18n) i18n.onChange(syncTreeCopy);
+
     treeBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       treeModeIdx = (treeModeIdx + 1) % TREE_MODES.length;
       const mode = TREE_MODES[treeModeIdx];
       renderTreeLights(treeModeIdx);
       playChristmasChime(treeModeIdx);
-
-      if (treeHint) treeHint.textContent = `切换效果 (${treeModeIdx + 1}/5)`;
-      if (treeLabel) treeLabel.textContent = `当前灯饰：${mode.name}（再点圣诞树可继续切换）`;
+      syncTreeCopy();
 
       const rect = treeBtn.getBoundingClientRect();
       const cx = rect.left + rect.width * 0.5;
       const cy = rect.top + rect.height * 0.35;
       spawnParticles(cx, cy, mode.kinds, mode.colors, 14, 110);
-      showBlessingToast(cx, Math.max(76, rect.top - 4), mode.blessing);
+      const blessing = isEn() ? i18n.t(`tree.${treeModeIdx}.blessing`) : mode.blessing;
+      showBlessingToast(cx, Math.max(76, rect.top - 4), blessing);
     });
   }
 
@@ -845,8 +869,10 @@
     copyBankBtn.addEventListener("click", () => {
       const acct = bankAcctEl.textContent.trim();
       const done = () => {
-        copyBankBtn.textContent = "已复制 ✓";
-        window.setTimeout(() => { copyBankBtn.textContent = "复制"; }, 1800);
+        copyBankBtn.textContent = isEn() ? i18n.t("off.copied") : "已复制 ✓";
+        window.setTimeout(() => {
+          copyBankBtn.textContent = isEn() ? i18n.t("off.copy") : "复制";
+        }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(acct).then(done).catch(() => done());

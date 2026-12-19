@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-title-i18n="title.choir">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,28 +27,29 @@
       <a class="brand" href="index.html">
         <img class="brand-logo brand-logo-light" src="assets/logo-mark-light.png" alt="ASCMC 标志" />
         <img class="brand-logo brand-logo-dark" src="assets/logo-mark-dark.png" alt="ASCMC 标志" />
-        <span><span class="hide-xs">ASCMC · </span>2026 圣诞</span>
+        <span><span class="hide-xs">ASCMC · </span><span data-i18n="brand.short">2026 圣诞</span></span>
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a class="nav-link nav-link-choir" href="index.html#offering-section">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
-          <span><span class="hide-xs">感恩</span>奉献</span>
+          <span><span class="hide-xs" data-i18n="nav.offering.full">感恩奉献</span><span class="only-xs" data-i18n="nav.offering.short">奉献</span></span>
         </a>
-        <a class="nav-link" href="index.html">主页</a>
-        <a class="nav-link active" href="choir.html">圣诞诗班<span class="hide-xs">谱与词</span></a>
+        <a class="nav-link" href="index.html" data-i18n="nav.home">主页</a>
+        <a class="nav-link active" href="choir.html"><span data-i18n="nav.choir.main">圣诞诗班</span><span class="hide-xs" data-i18n="nav.choir.extra">谱与词</span></a>
         <div class="theme-switcher" id="theme-switcher" role="group" aria-label="切换页面主题：白天、夜晚、下雪了">
           <button type="button" class="theme-seg-btn" data-theme-btn="light" aria-pressed="false" title="白天模式">
-            <span aria-hidden="true">☀️</span><span class="seg-label">白天</span>
+            <span aria-hidden="true">☀️</span><span class="seg-label" data-i18n="theme.light">白天</span>
           </button>
           <button type="button" class="theme-seg-btn" data-theme-btn="dark" aria-pressed="false" title="夜晚模式">
-            <span aria-hidden="true">🌙</span><span class="seg-label">夜晚</span>
+            <span aria-hidden="true">🌙</span><span class="seg-label" data-i18n="theme.dark">夜晚</span>
           </button>
           <button type="button" class="theme-seg-btn" data-theme-btn="snow" aria-pressed="false" title="下雪了模式">
-            <span aria-hidden="true">❄️</span><span class="seg-label">下雪了</span>
+            <span aria-hidden="true">❄️</span><span class="seg-label" data-i18n="theme.snow">下雪了</span>
           </button>
         </div>
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch to English" title="Switch to English">EN</button>
       </nav>
     </div>
   </header>
@@ -59,8 +60,8 @@
       <section class="choir-toolbar no-print" aria-label="诗班显示与打印工具栏">
         <div class="choir-toolbar-row">
           <div class="filter-tabs" role="tablist" aria-label="切换歌本视图">
-            <button type="button" class="filter-tab" role="tab" aria-selected="true" id="tab-score">简体精修曲谱版（A4打印推荐）</button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" id="tab-lyrics">超大字纯歌词版（辅助提词）</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="true" id="tab-score" data-i18n="choir.tabScore">简体精修曲谱版（A4打印推荐）</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" id="tab-lyrics" data-i18n="choir.tabLyrics">超大字纯歌词版（辅助提词）</button>
           </div>
 
           <div class="choir-tools-right">
@@ -77,7 +78,7 @@
                 <path d="M14 14h3v3h-3z"></path>
                 <path d="M20 14v7h-7"></path>
               </svg>
-              <span>打印二维码海报</span>
+              <span data-i18n="choir.qrBtn">打印二维码海报</span>
             </a>
             <button type="button" class="btn-primary btn-print" id="btn-print-a4">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -85,21 +86,21 @@
                 <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
                 <rect x="6" y="14" width="12" height="8"></rect>
               </svg>
-              <span>打印 / 导出 A4 PDF</span>
+              <span data-i18n="choir.printBtn">打印 / 导出 A4 PDF</span>
             </button>
           </div>
         </div>
 
         <div class="song-jump-row">
-          <span>快速跳至：</span>
-          <a href="#song-1">1. 平安夜</a>
-          <a href="#song-2">2. 听阿天使唱高声</a>
-          <a href="#song-3">3. 普世欢腾</a>
+          <span data-i18n="choir.jump">快速跳至：</span>
+          <a href="#song-1" data-i18n="choir.j1">1. 平安夜</a>
+          <a href="#song-2" data-i18n="choir.j2">2. 听阿天使唱高声</a>
+          <a href="#song-3" data-i18n="choir.j3">3. 普世欢腾</a>
         </div>
       </section>
 
-      <p class="choir-tip no-print">
-        打印小提示：每首歌均已按原版谱面精修（<strong>保留完整简谱与五线谱，剔除多余段落并换成清晰简体字</strong>），点「打印 / 导出 A4 PDF」即可<strong>一首一页独立印满 A4 纸</strong>。
+      <p class="choir-tip no-print" data-i18n="choir.tip">
+        打印小提示：每首歌均已按原版谱面精修（保留完整简谱与五线谱，剔除多余段落并换成清晰简体字），点「打印 / 导出 A4 PDF」即可一首一页独立印满 A4 纸。
       </p>
 
       <!-- ======================== SONG 1: 平安夜 (Silent Night) ======================== -->
@@ -108,17 +109,17 @@
           <div class="sheet-brand-left">
             <img class="sheet-logo-sm sheet-logo-light" src="assets/logo-mark-light.png" alt="ASCMC" />
             <img class="sheet-logo-sm sheet-logo-dark" src="assets/logo-mark-dark.png" alt="ASCMC" />
-            <span>亚罗士打华人卫理公会 · 2026年圣诞节诗班</span>
+            <span data-i18n="choir.brandBar">亚罗士打华人卫理公会 · 2026年圣诞节诗班</span>
           </div>
-          <span class="sheet-page-tag">赞美诗《降生》70 ｜ 第 1 首 / 共 3 首</span>
+          <span class="sheet-page-tag" data-i18n="choir.p1">赞美诗《降生》70 ｜ 第 1 首 / 共 3 首</span>
         </div>
 
         <div class="song-header">
           <h1 class="song-title">平安夜</h1>
           <p class="song-en-title">Silent Night · Stille Nacht</p>
           <p class="song-meta">词：Joseph Mohr (1792–1848) · 译：John F. Young &nbsp;｜&nbsp; 曲：Franz Gruber (1787–1863) &nbsp;｜&nbsp; 6/8 拍 · 降B大调</p>
-          <div class="sing-order-banner">
-            演唱顺序：<strong>① 中文第 1 段</strong> &nbsp;→&nbsp; <strong>② 英文第 1 段</strong> &nbsp;→&nbsp; <strong>③ 中文第 3 段</strong>
+          <div class="sing-order-banner" data-i18n="choir.ord1">
+            演唱顺序：① 中文第 1 段 → ② 英文第 1 段 → ③ 中文第 3 段
           </div>
         </div>
 
@@ -156,17 +157,17 @@
           <div class="sheet-brand-left">
             <img class="sheet-logo-sm sheet-logo-light" src="assets/logo-mark-light.png" alt="ASCMC" />
             <img class="sheet-logo-sm sheet-logo-dark" src="assets/logo-mark-dark.png" alt="ASCMC" />
-            <span>亚罗士打华人卫理公会 · 2026年圣诞节诗班</span>
+            <span data-i18n="choir.brandBar">亚罗士打华人卫理公会 · 2026年圣诞节诗班</span>
           </div>
-          <span class="sheet-page-tag">赞美诗《降生》77 ｜ 第 2 首 / 共 3 首</span>
+          <span class="sheet-page-tag" data-i18n="choir.p2">赞美诗《降生》77 ｜ 第 2 首 / 共 3 首</span>
         </div>
 
         <div class="song-header">
           <h1 class="song-title">听阿天使唱高声</h1>
           <p class="song-en-title">Hark! the Herald Angels Sing</p>
           <p class="song-meta">词：Charles Wesley (1707–1788) &nbsp;｜&nbsp; 曲：Felix Mendelssohn (1809–1847) &nbsp;｜&nbsp; 4/4 拍 · F大调</p>
-          <div class="sing-order-banner">
-            演唱顺序：<strong>① 中文第 1 段</strong> &nbsp;→&nbsp; <strong>② 英文第 1 段</strong> &nbsp;→&nbsp; <strong>③ 中文第 4 段</strong> &nbsp;→&nbsp; <strong>④ 最后经文</strong>
+          <div class="sing-order-banner" data-i18n="choir.ord2">
+            演唱顺序：① 中文第 1 段 → ② 英文第 1 段 → ③ 中文第 4 段 → ④ 最后经文
           </div>
         </div>
 
@@ -208,7 +209,7 @@
       <article class="song-sheet song-sheet-last" id="song-3">
         <!-- Scripture from end of Song 2 placed cleanly at top of Song 3 page for full-width A4 printing -->
         <div class="scripture-box scripture-before-song3">
-          <p class="scripture-label">第 2 首《听阿天使唱高声》最后经文（路加福音 2:14 / Luke 2:14）</p>
+          <p class="scripture-label" data-i18n="choir.scLabel">第 2 首《听阿天使唱高声》最后经文（路加福音 2:14 / Luke 2:14）</p>
           <p class="scripture-zh">“在至高之处荣耀归与神！在地上平安归与祂所喜悦的人！”</p>
           <p class="scripture-en">&ldquo;Glory to God in the highest, and on earth peace to men on whom His favor rests.&rdquo;</p>
         </div>
@@ -217,17 +218,17 @@
           <div class="sheet-brand-left">
             <img class="sheet-logo-sm sheet-logo-light" src="assets/logo-mark-light.png" alt="ASCMC" />
             <img class="sheet-logo-sm sheet-logo-dark" src="assets/logo-mark-dark.png" alt="ASCMC" />
-            <span>亚罗士打华人卫理公会 · 2026年圣诞节诗班</span>
+            <span data-i18n="choir.brandBar">亚罗士打华人卫理公会 · 2026年圣诞节诗班</span>
           </div>
-          <span class="sheet-page-tag">赞美诗《降生》69 ｜ 第 3 首 / 共 3 首</span>
+          <span class="sheet-page-tag" data-i18n="choir.p3">赞美诗《降生》69 ｜ 第 3 首 / 共 3 首</span>
         </div>
 
         <div class="song-header">
           <h1 class="song-title">普世欢腾</h1>
           <p class="song-en-title">Joy to the World!</p>
           <p class="song-meta">词：Isaac Watts (1674–1748) · From Psalm 98 &nbsp;｜&nbsp; 曲：G. F. Handel · Arr. Lowell Mason &nbsp;｜&nbsp; 2/4 拍 · D大调</p>
-          <div class="sing-order-banner">
-            演唱顺序：<strong>① 中文第 1 段</strong> &nbsp;→&nbsp; <strong>② 英文第 1 段</strong> &nbsp;→&nbsp; <strong>③ 中文第 4 段</strong>
+          <div class="sing-order-banner" data-i18n="choir.ord3">
+            演唱顺序：① 中文第 1 段 → ② 英文第 1 段 → ③ 中文第 4 段
           </div>
         </div>
 
@@ -265,9 +266,9 @@
         <div class="sheet-qr-strip">
           <img class="sheet-qr-img" src="assets/qr-ascmc-christmas-2026.png" alt="扫码打开 ASCMC 2026 圣诞节线上专页二维码" />
           <div class="sheet-qr-text">
-            <p class="sheet-qr-title">扫码打开线上圣诞专页与电子歌本</p>
+            <p class="sheet-qr-title" data-i18n="choir.qrTitle">扫码打开线上圣诞专页与电子歌本</p>
             <p class="sheet-qr-url">ascmc-christmas-2026.vercel.app</p>
-            <a class="sheet-qr-dl no-print" href="qr.html">打开 / 直接打印 A4 二维码海报（带标题可直贴）→</a>
+            <a class="sheet-qr-dl no-print" href="qr.html" data-i18n="choir.qrLink">打开 / 直接打印 A4 二维码海报（带标题可直贴）→</a>
           </div>
         </div>
       </article>
@@ -279,9 +280,10 @@
       <img class="footer-logo footer-logo-light" src="assets/logo-ascmc-light.png" alt="马来西亚亚罗士打卫理公会标志" />
       <img class="footer-logo footer-logo-dark" src="assets/logo-ascmc-dark.png" alt="马来西亚亚罗士打卫理公会标志" />
     </div>
-    <p class="footer-copy">亚罗士打华人卫理公会（ASCMC）· 2026年圣诞节诗班公开歌本</p>
+    <p class="footer-copy" data-i18n="footer.choirCopy">亚罗士打华人卫理公会（ASCMC）· 2026年圣诞节诗班公开歌本</p>
   </footer>
 
+  <script src="assets/xmas-i18n.js"></script>
   <script src="assets/xmas-effects.js"></script>
   <script>
     (function () {

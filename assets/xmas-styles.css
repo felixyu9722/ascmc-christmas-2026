@@ -261,6 +261,32 @@ img {
   color: #FFFFFF;
 }
 
+/* Compact Language Toggle Pill (中 / EN) */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 30px;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--heading);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.lang-toggle:hover {
+  background-color: var(--surface-tint);
+  border-color: var(--gold);
+}
+
 [data-theme="snow"] .site-header::after {
   content: "";
   position: absolute;
@@ -2270,7 +2296,13 @@ body[data-view="lyrics"] .lyric-en {
     font-size: 0.78rem;
   }
   .theme-seg-btn {
-    padding: 0.24rem 0.42rem;
+    padding: 0.24rem 0.36rem;
+    font-size: 0.7rem;
+  }
+  .lang-toggle {
+    min-width: 30px;
+    height: 27px;
+    padding: 0 0.42rem;
     font-size: 0.72rem;
   }
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-title-i18n="title.index">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,35 +27,36 @@
       <a class="brand" href="index.html">
         <img class="brand-logo brand-logo-light" src="assets/logo-mark-light.png" alt="ASCMC 标志" />
         <img class="brand-logo brand-logo-dark" src="assets/logo-mark-dark.png" alt="ASCMC 标志" />
-        <span><span class="hide-xs">ASCMC · </span>2026 圣诞</span>
+        <span><span class="hide-xs">ASCMC · </span><span data-i18n="brand.short">2026 圣诞</span></span>
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a class="nav-link nav-link-choir" href="#offering-section">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
-          <span><span class="hide-xs">感恩</span>奉献</span>
+          <span><span class="hide-xs" data-i18n="nav.offering.full">感恩奉献</span><span class="only-xs" data-i18n="nav.offering.short">奉献</span></span>
         </a>
-        <a class="nav-link active" href="index.html">主页</a>
+        <a class="nav-link active" href="index.html" data-i18n="nav.home">主页</a>
         <a class="nav-link nav-link-choir" href="choir.html">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 18V5l12-2v13"></path>
             <circle cx="6" cy="18" r="3"></circle>
             <circle cx="18" cy="16" r="3"></circle>
           </svg>
-          <span>圣诞诗班<span class="hide-xs">谱与词</span></span>
+          <span><span data-i18n="nav.choir.main">圣诞诗班</span><span class="hide-xs" data-i18n="nav.choir.extra">谱与词</span></span>
         </a>
         <div class="theme-switcher" id="theme-switcher" role="group" aria-label="切换页面主题：白天、夜晚、下雪了">
           <button type="button" class="theme-seg-btn" data-theme-btn="light" aria-pressed="false" title="白天模式">
-            <span aria-hidden="true">☀️</span><span class="seg-label">白天</span>
+            <span aria-hidden="true">☀️</span><span class="seg-label" data-i18n="theme.light">白天</span>
           </button>
           <button type="button" class="theme-seg-btn" data-theme-btn="dark" aria-pressed="false" title="夜晚模式">
-            <span aria-hidden="true">🌙</span><span class="seg-label">夜晚</span>
+            <span aria-hidden="true">🌙</span><span class="seg-label" data-i18n="theme.dark">夜晚</span>
           </button>
           <button type="button" class="theme-seg-btn" data-theme-btn="snow" aria-pressed="false" title="下雪了模式">
-            <span aria-hidden="true">❄️</span><span class="seg-label">下雪了</span>
+            <span aria-hidden="true">❄️</span><span class="seg-label" data-i18n="theme.snow">下雪了</span>
           </button>
         </div>
+        <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch to English" title="Switch to English">EN</button>
       </nav>
     </div>
   </header>
@@ -115,7 +116,7 @@
               aria-label="点击圣诞树变换圣诞灯饰与祝福特效"
               title="点一点圣诞树试试！"
             >
-              <span class="tree-hint-pill" id="tree-hint-pill">点我点灯 ✨</span>
+              <span class="tree-hint-pill" id="tree-hint-pill" data-i18n="hero.hint">点我点灯 ✨</span>
             </button>
           </div>
 
@@ -129,10 +130,10 @@
         </div>
 
         <div class="tree-status-bar">
-          <span id="tree-effect-label">轻点左侧圣诞树，切换 5 种圣诞灯饰与祝福效果</span>
+          <span id="tree-effect-label" data-i18n="hero.statusDefault">轻点左侧圣诞树，切换 5 种圣诞灯饰与祝福效果</span>
           <button type="button" class="sound-toggle-btn" id="sound-toggle-btn" aria-pressed="true" title="开启或关闭圣诞树叮当音效">
             <span id="sound-icon" aria-hidden="true">🔔</span>
-            <span id="sound-label">铃声已开</span>
+            <span id="sound-label" data-i18n="sound.on">铃声已开</span>
           </button>
         </div>
       </div>
@@ -140,10 +141,10 @@
       <div class="hero-content">
         <div class="snow-title-wrap">
           <span class="snow-cap snow-cap-title" aria-hidden="true"></span>
-          <h1 class="hero-title">普世欢腾 · 圣诞快乐</h1>
+          <h1 class="hero-title" data-i18n="hero.title">普世欢腾 · 圣诞快乐</h1>
         </div>
-        <p class="hero-subtitle-org">亚罗士打华人卫理公会（ASCMC）<br class="only-xs" />2026年圣诞节</p>
-        <p class="hero-sub">
+        <p class="hero-subtitle-org"><span data-i18n="hero.org">亚罗士打华人卫理公会（ASCMC）</span><br class="only-xs" /><span data-i18n="hero.orgYear">2026年圣诞节</span></p>
+        <p class="hero-sub" data-i18n="hero.verse">
           “在至高之处荣耀归与神！在地上平安归与祂所喜悦的人！”（路 2:14）
         </p>
       </div>
@@ -151,27 +152,27 @@
 
     <!-- Countdown to Christmas Day Service (11:00 AM MYT) -->
     <section class="container countdown-wrap reveal" aria-label="2026年圣诞感恩崇拜倒计时">
-      <p class="countdown-date" id="countdown-date-label">距离 2026年12月25日（五）早上 11:00 圣诞感恩崇拜还有</p>
+      <p class="countdown-date" id="countdown-date-label" data-i18n="cd.label">距离 2026年12月25日（五）早上 11:00 圣诞感恩崇拜还有</p>
       <div class="countdown-grid" id="countdown-grid">
         <div class="cd-item has-snow-cap">
           <span class="snow-cap snow-cap-card" aria-hidden="true"></span>
           <span class="cd-num" id="cd-days">--</span>
-          <span class="cd-label">天</span>
+          <span class="cd-label" data-i18n="cd.days">天</span>
         </div>
         <div class="cd-item has-snow-cap">
           <span class="snow-cap snow-cap-card" aria-hidden="true"></span>
           <span class="cd-num" id="cd-hours">--</span>
-          <span class="cd-label">时</span>
+          <span class="cd-label" data-i18n="cd.hours">时</span>
         </div>
         <div class="cd-item has-snow-cap">
           <span class="snow-cap snow-cap-card" aria-hidden="true"></span>
           <span class="cd-num" id="cd-mins">--</span>
-          <span class="cd-label">分</span>
+          <span class="cd-label" data-i18n="cd.mins">分</span>
         </div>
         <div class="cd-item has-snow-cap">
           <span class="snow-cap snow-cap-card" aria-hidden="true"></span>
           <span class="cd-num" id="cd-secs">--</span>
-          <span class="cd-label">秒</span>
+          <span class="cd-label" data-i18n="cd.secs">秒</span>
         </div>
       </div>
 
@@ -179,14 +180,14 @@
       <div class="service-banner has-snow-cap">
         <span class="snow-cap snow-cap-banner" aria-hidden="true"></span>
         <div class="service-body">
-          <span class="service-badge">CHRISTMAS SERVICE · 诚邀您同心参与</span>
-          <p class="service-datetime">2026年12月25日（星期五）· <span class="service-time-hl">早上 11:00 AM</span></p>
-          <h2 class="service-title">圣诞感恩崇拜</h2>
-          <p class="service-desc">诚邀弟兄姐妹与亲友一同出席，齐声颂赞、同庆救主降生！</p>
+          <span class="service-badge" data-i18n="svc.badge">CHRISTMAS SERVICE · 诚邀您同心参与</span>
+          <p class="service-datetime"><span data-i18n="svc.date">2026年12月25日（星期五）· </span><span class="service-time-hl" data-i18n="svc.time">早上 11:00 AM</span></p>
+          <h2 class="service-title" data-i18n="svc.title">圣诞感恩崇拜</h2>
+          <p class="service-desc" data-i18n="svc.desc">诚邀弟兄姐妹与亲友一同出席，齐声颂赞、同庆救主降生！</p>
           <div class="service-actions">
-            <a class="btn-primary event-btn" href="#map-section">前往教会导航</a>
+            <a class="btn-primary event-btn" href="#map-section" data-i18n="svc.mapBtn">前往教会导航</a>
             <button type="button" class="btn-secondary event-btn" id="btn-add-service-cal">
-              <span aria-hidden="true">🔔</span> 加入 12/25 崇拜日历
+              <span aria-hidden="true">🔔</span> <span data-i18n="svc.calBtn">加入 12/25 崇拜日历</span>
             </button>
           </div>
         </div>
@@ -220,36 +221,37 @@
             />
           </div>
           <div class="event-body">
-            <span class="event-badge">JOYFUL CHRISTMAS CAROLS · 圣诞报佳音</span>
-            <h2 class="event-title">Aman Central 诗班献唱</h2>
+            <span class="event-badge" data-i18n="ev.badge">JOYFUL CHRISTMAS CAROLS · 圣诞报佳音</span>
+            <h2 class="event-title" data-i18n="ev.title">Aman Central 诗班献唱</h2>
             <p class="event-countdown" id="carol-countdown">正在计算倒计时…</p>
             <ul class="event-meta-list">
               <li>
                 <span class="event-ico" aria-hidden="true">📅</span>
-                <span><strong>2026年12月23日（星期三）</strong></span>
+                <span><strong data-i18n="ev.date">2026年12月23日（星期三）</strong></span>
               </li>
               <li>
                 <span class="event-ico" aria-hidden="true">🕗</span>
-                <span><strong>晚间 8:00 PM</strong></span>
+                <span><strong data-i18n="ev.time">晚间 8:00 PM</strong></span>
               </li>
               <li>
                 <span class="event-ico" aria-hidden="true">📍</span>
-                <span>Aman Central · 中央大厅舞台（Central Atrium）</span>
+                <span data-i18n="ev.loc">Aman Central · 中央大厅舞台（Central Atrium）</span>
               </li>
             </ul>
-            <p class="event-note">欢迎携同家人朋友前来聆听，亦可扫码或点击下方打开大字歌本一起哼唱！</p>
+            <p class="event-note" data-i18n="ev.note">欢迎携同家人朋友前来聆听，亦可扫码或点击下方打开大字歌本一起哼唱！</p>
             <div class="event-actions">
-              <a class="btn-primary event-btn" href="choir.html">查看 3 首献唱诗谱 →</a>
+              <a class="btn-primary event-btn" href="choir.html" data-i18n="ev.sheetsBtn">查看 3 首献唱诗谱 →</a>
               <a
                 class="btn-secondary event-btn"
                 href="https://www.google.com/maps/search/?api=1&query=Aman+Central+Alor+Setar+Kedah"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-i18n="ev.mapBtn"
               >
                 Aman Central 导航
               </a>
               <button type="button" class="btn-secondary event-btn" id="btn-add-calendar">
-                <span aria-hidden="true">🔔</span> 加入手机日历提醒
+                <span aria-hidden="true">🔔</span> <span data-i18n="ev.calBtn">加入手机日历提醒</span>
               </button>
             </div>
           </div>
@@ -270,21 +272,21 @@
             />
           </div>
           <div class="offering-body">
-            <span class="event-badge">LOVE OFFERING · 感恩奉献</span>
-            <h2 class="section-title offering-title">支持教会与圣诞事工</h2>
-            <p class="offering-verse">“各人要随本心所酌定的，不要作难，不要勉强，因为捐得乐意的人是神所喜爱的。”（林后 9:7）</p>
-            <p class="offering-desc">
-              若您有感动以奉献支持本堂事工，欢迎扫描左侧 / 上方 <strong>DuitNow QR</strong>，或透过以下银行户口转账：
+            <span class="event-badge" data-i18n="off.badge">LOVE OFFERING · 感恩奉献</span>
+            <h2 class="section-title offering-title" data-i18n="off.title">支持教会与圣诞事工</h2>
+            <p class="offering-verse" data-i18n="off.verse">“各人要随本心所酌定的，不要作难，不要勉强，因为捐得乐意的人是神所喜爱的。”（林后 9:7）</p>
+            <p class="offering-desc" data-i18n="off.desc">
+              若您有感动以奉献支持本堂事工，欢迎扫描左侧 / 上方 DuitNow QR，或透过以下银行户口转账：
             </p>
             <div class="bank-box" aria-label="银行转账与电子支付资料">
-              <div class="bank-row"><span class="bank-label">银行</span><strong>Public Bank Berhad</strong></div>
+              <div class="bank-row"><span class="bank-label" data-i18n="off.bankLabel">银行</span><strong>Public Bank Berhad</strong></div>
               <div class="bank-row">
-                <span class="bank-label">户口号码</span>
+                <span class="bank-label" data-i18n="off.acctLabel">户口号码</span>
                 <strong class="bank-acct" id="bank-acct-num">3247767509</strong>
-                <button type="button" class="bank-copy-btn" id="btn-copy-bank" aria-label="复制银行户口号码">复制</button>
+                <button type="button" class="bank-copy-btn" id="btn-copy-bank" aria-label="复制银行户口号码" data-i18n="off.copy">复制</button>
               </div>
-              <div class="bank-row"><span class="bank-label">户名</span><strong>ASR Chinese Methodist Church</strong></div>
-              <div class="bank-row"><span class="bank-label">DuitNow</span><strong>ALOR SETAR CHINESE METHOD</strong></div>
+              <div class="bank-row"><span class="bank-label" data-i18n="off.nameLabel">户名</span><strong>ASR Chinese Methodist Church</strong></div>
+              <div class="bank-row"><span class="bank-label" data-i18n="off.dnLabel">DuitNow</span><strong>ALOR SETAR CHINESE METHOD</strong></div>
             </div>
             <a
               class="btn-secondary event-btn"
@@ -296,7 +298,7 @@
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>保存二维码至手机相册</span>
+              <span data-i18n="off.saveBtn">保存二维码至手机相册</span>
             </a>
           </div>
         </div>
@@ -308,12 +310,11 @@
       <div class="container reveal">
         <div class="map-grid">
           <div>
-            <h2 class="section-title">欢迎莅临教会同庆圣诞</h2>
-            <p class="address-line"><strong>亚罗士打华人卫理公会（ASCMC）</strong></p>
+            <h2 class="section-title" data-i18n="map.title">欢迎莅临教会同庆圣诞</h2>
+            <p class="address-line"><strong data-i18n="map.org">亚罗士打华人卫理公会（ASCMC）</strong></p>
             <p class="address-muted">
-              马来西亚基督教卫理公会华人年议会北部教区亚罗士打牧区<br />
-              Alor Setar Chinese Methodist Church<br />
-              36-A, Lebuhraya Darul Aman (Jalan Kanchut), 05100 Alor Setar, Kedah, Malaysia
+              <span data-i18n="map.addr1">马来西亚基督教卫理公会华人年议会北部教区亚罗士打牧区</span><br />
+              <span data-i18n="map.addr2">36-A, Lebuhraya Darul Aman (Jalan Kanchut), 05100 Alor Setar, Kedah, Malaysia</span>
             </p>
             <a
               class="btn-secondary"
@@ -325,7 +326,7 @@
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
-              <span>在 Google Maps 中打开导航</span>
+              <span data-i18n="map.btn">在 Google Maps 中打开导航</span>
             </a>
           </div>
           <div class="map-frame-wrap">
@@ -347,10 +348,11 @@
       <img class="footer-logo footer-logo-light" src="assets/logo-ascmc-light.png" alt="马来西亚亚罗士打卫理公会标志" />
       <img class="footer-logo footer-logo-dark" src="assets/logo-ascmc-dark.png" alt="马来西亚亚罗士打卫理公会标志" />
     </div>
-    <p class="footer-blessing">愿主耶稣基督降生的平安与喜乐，充满您和您的家人！</p>
-    <p class="footer-copy">亚罗士打华人卫理公会（ASCMC）· 2026年圣诞节公开专页 · 点击空白处或圣诞树可触发祝福动画</p>
+    <p class="footer-blessing" data-i18n="footer.blessing">愿主耶稣基督降生的平安与喜乐，充满您和您的家人！</p>
+    <p class="footer-copy" data-i18n="footer.copy">亚罗士打华人卫理公会（ASCMC）· 2026年圣诞节公开专页 · 点击空白处或圣诞树可触发祝福动画</p>
   </footer>
 
+  <script src="assets/xmas-i18n.js"></script>
   <script src="assets/xmas-effects.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-title-i18n="title.qr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -305,17 +305,20 @@
 <body>
   <div class="toolbar no-print">
     <div class="toolbar-left">
-      <a class="btn btn-back" href="choir.html">← 返回诗班歌本</a>
-      <span>A4 竖版直贴海报 · 打印后可直接张贴在教堂门口 / 报告板</span>
+      <a class="btn btn-back" href="choir.html" data-i18n="qr.back">← 返回诗班歌本</a>
+      <span data-i18n="qr.tip">A4 竖版直贴海报 · 打印后可直接张贴在教堂门口 / 报告板</span>
     </div>
-    <button type="button" class="btn btn-print" onclick="window.print()">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M6 9V2h12v7"></path>
-        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-        <rect x="6" y="14" width="12" height="8"></rect>
-      </svg>
-      <span>直接打印 A4 海报</span>
-    </button>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <button type="button" class="btn btn-back" data-lang-toggle aria-label="Switch to English" style="padding:0.5rem 0.85rem;">EN</button>
+      <button type="button" class="btn btn-print" onclick="window.print()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9V2h12v7"></path>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span data-i18n="qr.printBtn">直接打印 A4 海报</span>
+      </button>
+    </div>
   </div>
 
   <main class="poster" aria-label="2026年圣诞节线上专页二维码打印海报">
@@ -323,9 +326,9 @@
       <div class="poster-inner">
         <header class="poster-top">
           <img class="poster-logo" src="assets/logo-mark-light.png" alt="ASCMC 教会徽标" />
-          <p class="poster-org">亚罗士打华人卫理公会（ASCMC）</p>
-          <h1 class="poster-title">2026年圣诞节<br />线上专页与诗班歌本</h1>
-          <p class="poster-subtitle">手机扫码即可浏览圣诞主页、大字简体简谱与五线谱</p>
+          <p class="poster-org" data-i18n="qr.org">亚罗士打华人卫理公会（ASCMC）</p>
+          <h1 class="poster-title" data-i18n-html="qr.title">2026年圣诞节<br />线上专页与诗班歌本</h1>
+          <p class="poster-subtitle" data-i18n="qr.sub">手机扫码即可浏览圣诞主页、大字简体简谱与五线谱</p>
         </header>
 
         <div class="poster-qr-box">
@@ -333,7 +336,7 @@
         </div>
 
         <footer class="poster-bottom">
-          <p class="poster-scan-tip">请打开手机相机 / 微信扫一扫</p>
+          <p class="poster-scan-tip" data-i18n="qr.scanTip">请打开手机相机 / 微信扫一扫</p>
           <p class="poster-url">https://ascmc-christmas-2026.vercel.app/</p>
           <div class="poster-divider" aria-hidden="true"></div>
           <p class="poster-verse">“在至高之处荣耀归与神！在地上平安归与祂所喜悦的人！”（路 2:14）</p>
@@ -342,5 +345,6 @@
       </div>
     </div>
   </main>
+  <script src="assets/xmas-i18n.js"></script>
 </body>
 </html>
