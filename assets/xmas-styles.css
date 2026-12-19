@@ -1002,7 +1002,7 @@ img {
 
 /* Countdown */
 .countdown-wrap {
-  padding: 1.25rem 0 2.25rem;
+  padding: 1.25rem 1.2rem 2.25rem;
   text-align: center;
 }
 
@@ -1050,7 +1050,7 @@ img {
 .service-banner {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1.05fr;
+  grid-template-columns: 1.08fr 1fr;
   gap: 0;
   width: 100%;
   margin: 1.65rem auto 0;
@@ -1119,10 +1119,10 @@ img {
 
 .service-datetime {
   margin: 0;
-  font-size: clamp(1rem, 2.5vw, 1.24rem);
+  font-size: clamp(0.95rem, 2.1vw, 1.12rem);
   font-weight: 700;
   color: var(--heading);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .service-time-hl {
