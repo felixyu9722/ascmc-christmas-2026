@@ -613,4 +613,133 @@
         : ["#C42E36", "#C99332", "#1F6B52", "#E26A85", "#2F70A8"];
     spawnParticles(e.clientX, e.clientY, ["heart", "cross", "star", "snow"], colors, 8, 64);
   }, { passive: true });
+
+  /* 9. Sequential Low-Volume Background Music Player (1 → 2 → 3 → 4 → loop) */
+  const BGM_TRACKS = [
+    { src: "assets/bgm/bgm-1.mp3", title: "Christmas Morning Bells" },
+    { src: "assets/bgm/bgm-2.mp3", title: "Malaysian Christmas Joy" },
+    { src: "assets/bgm/bgm-3.mp3", title: "Sleigh Bell Joy" },
+    { src: "assets/bgm/bgm-4.mp3", title: "Hush, Little Church" }
+  ];
+  const BGM_VOL = 0.20; // Gentle, soft background-music volume
+  const BGM_IDX_KEY = "ascmc_xmas2026_bgm_idx";
+  const BGM_PAUSE_KEY = "ascmc_xmas2026_bgm_paused";
+
+  let bgmIdx = 0;
+  let userPaused = false;
+  try {
+    const savedIdx = parseInt(sessionStorage.getItem(BGM_IDX_KEY) || "0", 10);
+    if (!Number.isNaN(savedIdx) && savedIdx >= 0 && savedIdx < BGM_TRACKS.length) bgmIdx = savedIdx;
+    userPaused = sessionStorage.getItem(BGM_PAUSE_KEY) === "1";
+  } catch (e) {}
+
+  const audio = new Audio();
+  audio.preload = "metadata";
+  audio.volume = BGM_VOL;
+  audio.src = BGM_TRACKS[bgmIdx].src;
+
+  const bgmBar = document.createElement("div");
+  bgmBar.className = "bgm-player no-print no-sparkle";
+  bgmBar.setAttribute("role", "region");
+  bgmBar.setAttribute("aria-label", "圣诞背景音乐播放器");
+  bgmBar.innerHTML =
+    `<button type="button" class="bgm-btn" id="bgm-toggle" aria-label="播放或暂停背景音乐" title="播放 / 暂停背景音乐">` +
+      `<span id="bgm-icon" aria-hidden="true">▶</span>` +
+    `</button>` +
+    `<div class="bgm-meta">` +
+      `<span class="bgm-dot" aria-hidden="true"></span>` +
+      `<span id="bgm-count">1/4</span>` +
+      `<span class="bgm-track-name" id="bgm-title"></span>` +
+    `</div>` +
+    `<button type="button" class="bgm-btn bgm-btn-next" id="bgm-next" aria-label="下一首背景音乐" title="切换下一首">` +
+      `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4l10 8-10 8V4zm12 0h2v16h-2V4z"/></svg>` +
+    `</button>`;
+  document.body.appendChild(bgmBar);
+
+  const bgmToggle = bgmBar.querySelector("#bgm-toggle");
+  const bgmIcon = bgmBar.querySelector("#bgm-icon");
+  const bgmNext = bgmBar.querySelector("#bgm-next");
+  const bgmCount = bgmBar.querySelector("#bgm-count");
+  const bgmTitle = bgmBar.querySelector("#bgm-title");
+
+  function syncBgmUI() {
+    const playing = !audio.paused && !audio.ended;
+    bgmBar.classList.toggle("is-playing", playing);
+    bgmIcon.textContent = playing ? "⏸" : "▶";
+    bgmCount.textContent = `${bgmIdx + 1}/${BGM_TRACKS.length}`;
+    bgmTitle.textContent = BGM_TRACKS[bgmIdx].title;
+    bgmToggle.setAttribute("aria-label", playing ? "暂停背景音乐" : "播放背景音乐");
+  }
+
+  function loadAndPlayTrack(idx, autoStart) {
+    bgmIdx = ((idx % BGM_TRACKS.length) + BGM_TRACKS.length) % BGM_TRACKS.length;
+    try { sessionStorage.setItem(BGM_IDX_KEY, String(bgmIdx)); } catch (e) {}
+    audio.src = BGM_TRACKS[bgmIdx].src;
+    audio.volume = BGM_VOL;
+    syncBgmUI();
+    if (autoStart) {
+      const p = audio.play();
+      if (p && typeof p.then === "function") {
+        p.then(syncBgmUI).catch(() => syncBgmUI());
+      }
+    }
+  }
+
+  audio.addEventListener("play", syncBgmUI);
+  audio.addEventListener("pause", syncBgmUI);
+  audio.addEventListener("ended", () => {
+    loadAndPlayTrack(bgmIdx + 1, true);
+  });
+
+  bgmToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (audio.paused) {
+      userPaused = false;
+      try { sessionStorage.setItem(BGM_PAUSE_KEY, "0"); } catch (err) {}
+      audio.volume = BGM_VOL;
+      const p = audio.play();
+      if (p && typeof p.then === "function") p.then(syncBgmUI).catch(() => syncBgmUI());
+    } else {
+      userPaused = true;
+      try { sessionStorage.setItem(BGM_PAUSE_KEY, "1"); } catch (err) {}
+      audio.pause();
+      syncBgmUI();
+    }
+  });
+
+  bgmNext.addEventListener("click", (e) => {
+    e.stopPropagation();
+    userPaused = false;
+    try { sessionStorage.setItem(BGM_PAUSE_KEY, "0"); } catch (err) {}
+    loadAndPlayTrack(bgmIdx + 1, true);
+  });
+
+  // Attempt soft autoplay immediately; if browser blocks unmuted autoplay,
+  // smoothly start on the very first user click/touch anywhere on the page.
+  function tryAutoPlay() {
+    if (userPaused) { syncBgmUI(); return; }
+    audio.volume = BGM_VOL;
+    const p = audio.play();
+    if (p && typeof p.then === "function") {
+      p.then(() => {
+        syncBgmUI();
+      }).catch(() => {
+        syncBgmUI();
+        const unlock = () => {
+          if (!userPaused && audio.paused) {
+            audio.volume = BGM_VOL;
+            const p2 = audio.play();
+            if (p2 && typeof p2.then === "function") p2.then(syncBgmUI).catch(() => {});
+          }
+          window.removeEventListener("pointerdown", unlock);
+          window.removeEventListener("keydown", unlock);
+        };
+        window.addEventListener("pointerdown", unlock, { passive: true });
+        window.addEventListener("keydown", unlock, { passive: true });
+      });
+    }
+  }
+
+  syncBgmUI();
+  tryAutoPlay();
 })();

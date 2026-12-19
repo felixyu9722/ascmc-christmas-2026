@@ -1733,6 +1733,115 @@ body[data-view="lyrics"] .lyric-en {
   }
 }
 
+/* ==================== Floating Background Music Mini Player ==================== */
+.bgm-player {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 140;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.36rem 0.48rem 0.36rem 0.42rem;
+  border-radius: 999px;
+  background-color: rgba(var(--bg-rgb), 0.90);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  color: var(--heading);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  max-width: calc(100vw - 32px);
+  transition: background-color 220ms var(--ease), border-color 220ms var(--ease), transform 180ms var(--ease);
+}
+
+.bgm-player:hover {
+  border-color: var(--gold);
+}
+
+.bgm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--primary-bg);
+  color: var(--primary-fg);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 160ms var(--ease), opacity 160ms var(--ease);
+}
+
+.bgm-btn:hover {
+  transform: scale(1.06);
+}
+
+.bgm-btn-next {
+  width: 26px;
+  height: 26px;
+  background-color: var(--surface-tint);
+  color: var(--heading);
+  border: 1px solid var(--border);
+}
+
+.bgm-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 195px;
+  font-weight: 600;
+}
+
+.bgm-player.is-playing .bgm-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  animation: bgmPulse 1.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+.bgm-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--muted);
+  flex-shrink: 0;
+}
+
+@keyframes bgmPulse {
+  0%, 100% { transform: scale(0.85); opacity: 0.55; }
+  50% { transform: scale(1.3); opacity: 1; }
+}
+
+.bgm-track-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .bgm-player {
+    right: 12px;
+    bottom: 12px;
+    padding: 0.3rem 0.4rem;
+    font-size: 0.74rem;
+  }
+  .bgm-track-name {
+    display: none;
+  }
+}
+
 /* Extra-compact single-line navbar spacing on narrow phones (320px–430px) */
 @media (max-width: 430px) {
   .nav-inner {
@@ -1788,7 +1897,8 @@ body[data-view="lyrics"] .lyric-en {
   .gifts-fg-layer,
   .choir-toolbar,
   .choir-tip,
-  .site-footer {
+  .site-footer,
+  .bgm-player {
     display: none !important;
   }
   .container {
