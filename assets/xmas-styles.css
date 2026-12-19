@@ -898,8 +898,8 @@ img {
 }
 
 .hero-sub {
-  margin: 0.7rem auto 1.45rem;
-  max-width: 50ch;
+  margin: 0.7rem auto 0.25rem;
+  max-width: 54ch;
   color: var(--muted);
   font-size: var(--fs-body);
 }
