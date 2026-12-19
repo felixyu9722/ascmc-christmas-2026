@@ -837,4 +837,22 @@
 
   syncBgmUI();
   tryAutoPlay();
+
+  /* 10. One-Click Copy Bank Account Number */
+  const copyBankBtn = document.getElementById("btn-copy-bank");
+  const bankAcctEl = document.getElementById("bank-acct-num");
+  if (copyBankBtn && bankAcctEl) {
+    copyBankBtn.addEventListener("click", () => {
+      const acct = bankAcctEl.textContent.trim();
+      const done = () => {
+        copyBankBtn.textContent = "已复制 ✓";
+        window.setTimeout(() => { copyBankBtn.textContent = "复制"; }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(acct).then(done).catch(() => done());
+      } else {
+        done();
+      }
+    });
+  }
 })();

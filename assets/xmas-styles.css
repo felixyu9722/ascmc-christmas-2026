@@ -1401,6 +1401,56 @@ img {
   color: var(--text);
 }
 
+.bank-box {
+  margin: 0 0 1.05rem;
+  padding: 0.72rem 0.95rem;
+  border-radius: 12px;
+  background-color: var(--surface-tint);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 0.32rem;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.bank-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.bank-label {
+  min-width: 58px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.bank-acct {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
+  color: var(--heading);
+}
+
+.bank-copy-btn {
+  margin-left: auto;
+  padding: 0.16rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--heading);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bank-copy-btn:hover {
+  border-color: var(--gold);
+}
+
 @media (max-width: 680px) {
   .offering-card {
     grid-template-columns: 1fr;
