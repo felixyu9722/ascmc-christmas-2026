@@ -16,6 +16,7 @@
       "nav.offering.full": "Offering",
       "nav.offering.short": "Give",
       "nav.home": "Home",
+      "nav.choir.pre": "",
       "nav.choir.main": "Choir",
       "nav.choir.extra": " Sheets",
       "theme.light": "Day",
