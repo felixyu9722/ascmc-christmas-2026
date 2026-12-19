@@ -1011,6 +1011,7 @@ img {
   font-size: var(--fs-sm);
   color: var(--muted);
   font-weight: 600;
+  text-wrap: balance;
 }
 
 .countdown-grid {
@@ -1102,6 +1103,7 @@ img {
 .service-time-hl {
   color: var(--accent);
   font-weight: 800;
+  white-space: nowrap;
 }
 
 [data-theme="dark"] .service-time-hl,
@@ -1401,6 +1403,10 @@ img {
 
 .offering-desc strong {
   color: var(--text);
+}
+
+.acct-nowrap {
+  white-space: nowrap;
 }
 
 .bank-box {
