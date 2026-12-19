@@ -1,0 +1,492 @@
+(function () {
+  "use strict";
+
+  const THEME_KEY = "ascmc_xmas2026_theme";
+  const VALID_THEMES = new Set(["light", "dark", "snow"]);
+  const darkMql = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const segBtns = Array.from(document.querySelectorAll("[data-theme-btn]"));
+  const themeListeners = [];
+
+  function getActiveTheme() {
+    const t = document.documentElement.getAttribute("data-theme");
+    return VALID_THEMES.has(t) ? t : "light";
+  }
+
+  function applyTheme(theme, persist) {
+    const safe = VALID_THEMES.has(theme) ? theme : "light";
+    document.documentElement.setAttribute("data-theme", safe);
+    segBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-theme-btn") === safe));
+    });
+    if (persist) {
+      try {
+        sessionStorage.setItem(THEME_KEY, safe);
+      } catch (e) {}
+    }
+    themeListeners.forEach((fn) => fn(safe));
+  }
+
+  applyTheme(getActiveTheme(), false);
+
+  segBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyTheme(btn.getAttribute("data-theme-btn"), true);
+    });
+  });
+
+  if (darkMql) {
+    const onSysChange = (e) => {
+      try { sessionStorage.removeItem(THEME_KEY); } catch (err) {}
+      applyTheme(e.matches ? "dark" : "light", false);
+    };
+    if (typeof darkMql.addEventListener === "function") darkMql.addEventListener("change", onSysChange);
+  }
+
+  /* 2. Sticky Header Scroll Separation */
+  const header = document.querySelector(".site-header");
+  if (header && !header.classList.contains("solid")) {
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 18);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* 3. Gentle Scroll Reveal */
+  if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-ready");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  }
+
+  /* 4. Live Countdown to 2026-12-25 00:00 MYT */
+  const cdGrid = document.getElementById("countdown-grid");
+  if (cdGrid) {
+    const targetMs = new Date("2026-12-25T00:00:00+08:00").getTime();
+    const dEl = document.getElementById("cd-days");
+    const hEl = document.getElementById("cd-hours");
+    const mEl = document.getElementById("cd-mins");
+    const sEl = document.getElementById("cd-secs");
+    const lbl = document.getElementById("countdown-date-label");
+
+    const tick = () => {
+      const now = Date.now();
+      const diff = targetMs - now;
+      if (diff <= 0) {
+        if (lbl) lbl.textContent = "普世欢腾！2026 圣诞节快乐 · 以马内利";
+        if (dEl) dEl.textContent = "0";
+        if (hEl) hEl.textContent = "00";
+        if (mEl) mEl.textContent = "00";
+        if (sEl) sEl.textContent = "00";
+        return;
+      }
+      if (dEl) dEl.textContent = String(Math.floor(diff / 86400000));
+      if (hEl) hEl.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      if (mEl) mEl.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      if (sEl) sEl.textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    };
+    tick();
+    window.setInterval(tick, 1000);
+  }
+
+  /* 5. Layered Parallax Relief Effect (Mouse on Desktop + Scroll on Mobile) */
+  const heroSection = document.getElementById("hero-section");
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (heroSection && !prefersReduced) {
+    let targetX = 0, targetY = 0, targetS = 0;
+    let curX = 0, curY = 0, curS = 0;
+    let rafRunning = false;
+
+    function tickParallax() {
+      curX += (targetX - curX) * 0.085;
+      curY += (targetY - curY) * 0.085;
+      curS += (targetS - curS) * 0.1;
+      heroSection.style.setProperty("--px", curX.toFixed(4));
+      heroSection.style.setProperty("--py", curY.toFixed(4));
+      heroSection.style.setProperty("--ps", curS.toFixed(4));
+      if (Math.abs(targetX - curX) > 0.001 || Math.abs(targetY - curY) > 0.001 || Math.abs(targetS - curS) > 0.001) {
+        requestAnimationFrame(tickParallax);
+      } else {
+        rafRunning = false;
+      }
+    }
+
+    function kickParallax() {
+      if (!rafRunning) {
+        rafRunning = true;
+        requestAnimationFrame(tickParallax);
+      }
+    }
+
+    heroSection.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = heroSection.getBoundingClientRect();
+      targetX = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+      targetY = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+      kickParallax();
+    }, { passive: true });
+
+    heroSection.addEventListener("pointerleave", () => {
+      targetX = 0;
+      targetY = 0;
+      kickParallax();
+    }, { passive: true });
+
+    const onScrollParallax = () => {
+      const progress = Math.max(0, Math.min(1, window.scrollY / 620));
+      targetS = progress;
+      kickParallax();
+    };
+    window.addEventListener("scroll", onScrollParallax, { passive: true });
+  }
+
+  /* 6. Ambient Snowfall / Golden Sparkles (Intensity scales up in "snow" mode) */
+  const isHome = Boolean(document.getElementById("hero-artwork"));
+  if (isHome) {
+    let snowLoopId = null;
+    const spawnFlake = (mode) => {
+      if (document.hidden) return;
+      const isSnow = mode === "snow";
+      const isDark = mode === "dark";
+      const flake = document.createElement("span");
+      flake.className = "snow-flake";
+      const size = isSnow ? (2.8 + Math.random() * 5.8) : (3 + Math.random() * 4.2);
+      const startX = Math.random() * window.innerWidth;
+      const drift = isSnow ? ((Math.random() - 0.35) * 140) : ((Math.random() - 0.5) * 85);
+      const dur = isSnow ? (6200 + Math.random() * 5200) : (7800 + Math.random() * 5200);
+      flake.style.width = `${size.toFixed(1)}px`;
+      flake.style.height = `${size.toFixed(1)}px`;
+      flake.style.backgroundColor = isSnow
+        ? "rgba(255, 255, 255, 0.92)"
+        : isDark
+          ? "rgba(255, 250, 232, 0.78)"
+          : "rgba(218, 174, 72, 0.42)";
+      flake.style.boxShadow = isSnow
+        ? "0 0 8px rgba(210, 236, 255, 0.85)"
+        : isDark
+          ? "0 0 6px rgba(255, 245, 210, 0.65)"
+          : "none";
+      document.body.appendChild(flake);
+
+      const t0 = performance.now();
+      const swayFreq = isSnow ? (2 + Math.random() * 1.5) : 2.5;
+      const swayAmp = isSnow ? (14 + Math.random() * 16) : 14;
+      const maxOp = isSnow ? (0.62 + Math.random() * 0.32) : (isDark ? 0.74 : 0.50);
+      const step = (ts) => {
+        const t = Math.min(1, (ts - t0) / dur);
+        const x = startX + drift * t + Math.sin(t * Math.PI * swayFreq) * swayAmp;
+        const y = -12 + t * (window.innerHeight + 30);
+        const op = t < 0.08 ? t / 0.08 : (t > 0.88 ? (1 - t) / 0.12 : 1);
+        flake.style.opacity = (op * maxOp).toFixed(2);
+        flake.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        if (t < 1) requestAnimationFrame(step);
+        else flake.remove();
+      };
+      requestAnimationFrame(step);
+    };
+
+    const restartSnowLoop = (mode) => {
+      if (snowLoopId) window.clearInterval(snowLoopId);
+      const intervalMs = mode === "snow" ? 190 : 560;
+      if (mode === "snow") {
+        // Seed a cozy burst immediately when user switches into "下雪了"
+        for (let i = 0; i < 10; i++) {
+          window.setTimeout(() => spawnFlake("snow"), i * 65);
+        }
+      }
+      snowLoopId = window.setInterval(() => spawnFlake(getActiveTheme()), intervalMs);
+    };
+
+    restartSnowLoop(getActiveTheme());
+    themeListeners.push(restartSnowLoop);
+  }
+
+  /* 6. Night Sky Twinkling Stars & Petite Slow Shooting Stars */
+  const heroSky = document.getElementById("hero-sky-fx");
+  if (heroSky) {
+    [
+      [13, 14, 2.2, 0.2], [24, 9, 1.8, 1.1], [34, 15, 2.4, 2.3],
+      [67, 12, 2.0, 0.7], [78, 17, 2.5, 1.8], [88, 9, 1.9, 2.9],
+      [18, 26, 1.7, 1.4], [83, 27, 2.1, 0.9]
+    ].forEach(([lx, ty, sz, delay]) => {
+      const s = document.createElement("span");
+      s.className = "sky-twinkle-star";
+      s.style.left = `${lx}%`;
+      s.style.top = `${ty}%`;
+      s.style.width = `${sz}px`;
+      s.style.height = `${sz}px`;
+      s.style.animationDelay = `${delay}s`;
+      heroSky.appendChild(s);
+    });
+
+    const lanes = [
+      { x0: 0.10, y0: 0.07, x1: 0.42, y1: 0.065 },
+      { x0: 0.06, y0: 0.22, x1: 0.35, y1: 0.12 },
+      { x0: 0.58, y0: 0.09, x1: 0.92, y1: 0.06 },
+      { x0: 0.92, y0: 0.24, x1: 0.66, y1: 0.14 }
+    ];
+    let lastLane = -1;
+
+    function launchMeteor() {
+      if (document.hidden || getActiveTheme() !== "dark") return;
+      const m = document.createElement("span");
+      m.className = "sky-meteor";
+      const len = 36 + Math.random() * 20;
+      m.style.width = `${len.toFixed(0)}px`;
+      heroSky.appendChild(m);
+
+      let idx = Math.floor(Math.random() * lanes.length);
+      if (idx === lastLane) idx = (idx + 1) % lanes.length;
+      lastLane = idx;
+      const l = lanes[idx];
+      const dur = 2800 + Math.random() * 1000;
+      const t0 = performance.now();
+
+      const step = (ts) => {
+        const t = Math.min(1, (ts - t0) / dur);
+        const w = heroSky.clientWidth || 960;
+        const h = heroSky.clientHeight || 480;
+        const x0 = l.x0 * w, y0 = l.y0 * h;
+        const dx = (l.x1 - l.x0) * w, dy = (l.y1 - l.y0) * h;
+        const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+        const rad = (deg * Math.PI) / 180;
+        const p = t * (2 - t) * 0.35 + t * 0.65;
+        const op = Math.pow(Math.sin(t * Math.PI), 1.35) * 0.8;
+        const sx = 0.55 + Math.sin(t * Math.PI) * 0.45;
+        const hx = x0 + dx * p, hy = y0 + dy * p;
+        const tx = hx - Math.cos(rad) * len * sx, ty = hy - Math.sin(rad) * len * sx;
+        m.style.opacity = op.toFixed(3);
+        m.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${deg.toFixed(1)}deg) scaleX(${sx.toFixed(2)})`;
+        if (t < 1) requestAnimationFrame(step);
+        else m.remove();
+      };
+      requestAnimationFrame(step);
+    }
+
+    window.setInterval(launchMeteor, 5200);
+    window.setTimeout(launchMeteor, 900);
+  }
+
+  /* 7. Interactive Clickable Christmas Tree (5 Rotating Light + Sound + Particle Effects) */
+  const treeBtn = document.getElementById("tree-hotspot");
+  const treeOverlay = document.getElementById("tree-fx-overlay");
+  const treeLabel = document.getElementById("tree-effect-label");
+  const treeHint = document.getElementById("tree-hint-pill");
+  const soundBtn = document.getElementById("sound-toggle-btn");
+  const soundLabel = document.getElementById("sound-label");
+
+  let soundEnabled = true;
+  if (soundBtn) {
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.setAttribute("aria-pressed", String(soundEnabled));
+      if (soundLabel) soundLabel.textContent = soundEnabled ? "铃声已开" : "已静音";
+    });
+  }
+
+  // Gentle synthesized music-box chime using Web Audio API (no external MP3 needed)
+  let audioCtx = null;
+  function playChristmasChime(modeIdx) {
+    if (!soundEnabled) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const melodies = [
+        [523.25, 659.25, 783.99], // C-E-G
+        [659.25, 783.99, 1046.5], // E-G-C
+        [587.33, 739.99, 880.0],  // D-F#-A
+        [783.99, 659.25, 1046.5], // G-E-C
+        [523.25, 659.25, 783.99, 1046.5]
+      ];
+      const notes = melodies[modeIdx % melodies.length];
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const start = audioCtx.currentTime + i * 0.11;
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.09, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.72);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + 0.75);
+      });
+    } catch (e) {}
+  }
+
+  // Shared particle layer for blank-area clicks & Christmas tree bursts
+  const pLayer = document.createElement("div");
+  pLayer.className = "sparkle-layer no-print";
+  pLayer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(pLayer);
+
+  const SVGS = {
+    heart: (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`,
+    cross: (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M10.1 2.2h3.8v6.2h5.7v3.8h-5.7v9.4h-3.8v-9.4H4.4V8.4h5.7V2.2z"/></svg>`,
+    star: (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>`,
+    snow: (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="4.9" y2="19.1"/></svg>`,
+    note: (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`
+  };
+
+  function spawnParticles(x, y, kinds, colors, count, spread) {
+    const t0 = performance.now();
+    for (let i = 0; i < count; i++) {
+      const kind = kinds[i % kinds.length];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const size = 16 + Math.random() * 11;
+      const el = document.createElement("span");
+      el.className = "sparkle-particle";
+      el.innerHTML = SVGS[kind](color, size.toFixed(1));
+      pLayer.appendChild(el);
+
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.9;
+      const dist = (spread || 65) * (0.45 + Math.random() * 0.85);
+      const rise = 68 + Math.random() * 90;
+      const dur = 1150 + Math.random() * 520;
+      const delay = i * 24;
+      const rot0 = (Math.random() - 0.5) * 28;
+      const rotD = (Math.random() - 0.5) * 50;
+
+      const step = (ts) => {
+        const elapsed = ts - t0 - delay;
+        if (elapsed < 0) {
+          el.style.opacity = "0";
+          requestAnimationFrame(step);
+          return;
+        }
+        const t = Math.min(1, elapsed / dur);
+        const e = 1 - Math.pow(1 - t, 3);
+        const cx = x + Math.cos(angle) * dist * e + Math.sin(t * Math.PI * 2.2) * 14 * t;
+        const cy = y - rise * e;
+        const sc = t < 0.16 ? 0.3 + (t / 0.16) * 0.9 : 1.0 - (t - 0.16) * 0.25;
+        const op = t < 0.12 ? t / 0.12 : (t > 0.58 ? Math.max(0, 1 - (t - 0.58) / 0.42) : 0.96);
+        el.style.opacity = op.toFixed(3);
+        el.style.transform = `translate3d(${(cx - size / 2).toFixed(1)}px, ${(cy - size / 2).toFixed(1)}px, 0) scale(${sc.toFixed(2)}) rotate(${(rot0 + rotD * e).toFixed(1)}deg)`;
+        if (t < 1) requestAnimationFrame(step);
+        else el.remove();
+      };
+      requestAnimationFrame(step);
+    }
+  }
+
+  function showBlessingToast(x, y, text) {
+    const el = document.createElement("div");
+    el.className = "tree-blessing-toast no-print";
+    el.textContent = text;
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    document.body.appendChild(el);
+    window.setTimeout(() => el.remove(), 1950);
+  }
+
+  if (treeBtn && treeOverlay) {
+    // Pinpoint bauble centers measured directly inside assets/xmas-tree-cutout.png (580x900)
+    const BULB_COORDS = [
+      [42.2, 25.0], [57.8, 24.0], [62.5, 32.5], [40.0, 36.8],
+      [52.2, 40.5], [65.0, 42.0], [32.0, 46.8], [41.8, 50.8],
+      [67.2, 51.8], [72.2, 56.0], [60.5, 57.5], [47.8, 60.5],
+      [26.5, 64.0], [73.8, 67.2], [43.8, 76.5], [63.0, 76.0],
+      [25.0, 84.0], [68.2, 82.0], [81.8, 81.2]
+    ];
+
+    const TREE_MODES = [
+      {
+        name: "暖金星光 · 伯利恒之星",
+        blessing: "✦ 平安喜乐 · 以马内利 ✦",
+        kinds: ["star", "heart"],
+        colors: ["#F5CB5C", "#FFE89A", "#E67E45", "#D94B4B"]
+      },
+      {
+        name: "七彩圣诞灯串 · 普世欢腾",
+        blessing: "🎄 圣诞快乐 · 满有盼望 🎄",
+        kinds: ["star", "heart", "cross"],
+        colors: ["#FF5E5B", "#FFD166", "#06D6A0", "#4EA8DE", "#F78FB3"]
+      },
+      {
+        name: "圣洁雪花飘落 · 平安夜",
+        blessing: "❄️ 静享天赐安眠 ❄️",
+        kinds: ["snow", "star"],
+        colors: ["#FFFFFF", "#BEE3F8", "#F5D78E", "#90CDF4"]
+      },
+      {
+        name: "欢庆诗班音符 · 天使高歌",
+        blessing: "♪ 荣耀归于至高神 ♪",
+        kinds: ["note", "star", "heart"],
+        colors: ["#F5CB5C", "#E05A47", "#3B82B6", "#4AA882"]
+      },
+      {
+        name: "璀璨十字星芒 · 主爱常存",
+        blessing: "✝ 愿主恩典常与您同在 ✝",
+        kinds: ["cross", "star", "heart"],
+        colors: ["#F2C94C", "#D64545", "#E98B9E", "#5B9BD5"]
+      }
+    ];
+
+    let treeModeIdx = -1;
+
+    function renderTreeLights(modeIdx) {
+      treeOverlay.innerHTML = "";
+      const halo = document.createElement("span");
+      halo.className = "tree-star-halo";
+      treeOverlay.appendChild(halo);
+
+      const mode = TREE_MODES[modeIdx];
+      BULB_COORDS.forEach(([bx, by], i) => {
+        const bulb = document.createElement("span");
+        bulb.className = "tree-bulb";
+        const c = mode.colors[i % mode.colors.length];
+        bulb.style.left = `${bx}%`;
+        bulb.style.top = `${by}%`;
+        bulb.style.backgroundColor = c;
+        bulb.style.boxShadow = `0 0 10px 3px ${c}`;
+        bulb.style.animationDelay = `${(i * 0.13).toFixed(2)}s`;
+        treeOverlay.appendChild(bulb);
+      });
+    }
+
+    treeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      treeModeIdx = (treeModeIdx + 1) % TREE_MODES.length;
+      const mode = TREE_MODES[treeModeIdx];
+      renderTreeLights(treeModeIdx);
+      playChristmasChime(treeModeIdx);
+
+      if (treeHint) treeHint.textContent = `切换效果 (${treeModeIdx + 1}/5)`;
+      if (treeLabel) treeLabel.textContent = `当前灯饰：${mode.name}（再点圣诞树可继续切换）`;
+
+      const rect = treeBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.35;
+      spawnParticles(cx, cy, mode.kinds, mode.colors, 14, 110);
+      showBlessingToast(cx, Math.max(76, rect.top - 4), mode.blessing);
+    });
+  }
+
+  /* 8. Blank-Area Click Festive Burst (Hearts + Crosses + Stars + Snowflakes) */
+  const INTERACTIVE_SEL =
+    "a, button, input, textarea, select, label, summary, iframe, [role='button'], [role='tab'], .no-sparkle";
+
+  window.addEventListener("click", (e) => {
+    if (e.detail === 0) return;
+    if (e.target && e.target.closest && e.target.closest(INTERACTIVE_SEL)) return;
+    const theme = getActiveTheme();
+    const colors = theme === "snow"
+      ? ["#FFFFFF", "#BEE3F8", "#F4C97A", "#90CDF4", "#E2F2FF"]
+      : theme === "dark"
+        ? ["#FF7568", "#F5CB6E", "#FF9BB3", "#7CC0F5", "#7CE0AC"]
+        : ["#C42E36", "#C99332", "#1F6B52", "#E26A85", "#2F70A8"];
+    spawnParticles(e.clientX, e.clientY, ["heart", "cross", "star", "snow"], colors, 8, 64);
+  }, { passive: true });
+})();

@@ -1,0 +1,1852 @@
+:root,
+[data-theme="light"] {
+  --bg: #FAF6EF;
+  --bg-rgb: 250, 246, 239;
+  --surface: #FFFFFF;
+  --surface-tint: #F2EBE0;
+  --border: #E2D5C1;
+  --heading: #164438;     /* Deep Evergreen Pine */
+  --primary-bg: #A6262E;  /* Warm Holly Crimson */
+  --primary-hover: #891E25;
+  --primary-fg: #FFFFFF;
+  --accent: #B32830;
+  --gold: #A97A2E;
+  --navy: #1B365D;
+  --text: #1E293B;
+  --muted: #50606D;
+  --hero-ambient: radial-gradient(ellipse 85% 58% at 50% 0%, rgba(244, 219, 174, 0.42) 0%, rgba(250, 246, 239, 0) 76%);
+  --lyric-scale: 1;
+
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --fs-h2: clamp(1.4rem, 2.8vw, 1.9rem);
+  --fs-body: 1rem;
+  --fs-sm: 0.875rem;
+  --radius: 14px;
+  --shadow-soft: 0 10px 28px rgba(22, 68, 56, 0.07);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==================== Night Theme: Silent Night Navy & Champagne Gold ==================== */
+[data-theme="dark"] {
+  --bg: #0B1526;
+  --bg-rgb: 11, 21, 38;
+  --surface: #12213A;
+  --surface-tint: #162846;
+  --border: #253C61;
+  --heading: #F2D28B;     /* Champagne Starlight Gold */
+  --primary-bg: #D9AD5B;
+  --primary-hover: #E7BF71;
+  --primary-fg: #0B1526;
+  --accent: #F07163;
+  --gold: #E5C17B;
+  --navy: #F2D28B;
+  --text: #ECF1F8;
+  --muted: #9BAAC0;
+  --shadow-soft: 0 14px 36px rgba(2, 8, 20, 0.44);
+  --hero-ambient: radial-gradient(ellipse 85% 58% at 50% 0%, rgba(30, 58, 102, 0.58) 0%, rgba(11, 21, 38, 0) 76%);
+}
+
+/* ==================== Snowy Night Theme: Frosty Midnight & Warm Candle Gold ==================== */
+[data-theme="snow"] {
+  --bg: #0A1628;
+  --bg-rgb: 10, 22, 40;
+  --surface: #122440;
+  --surface-tint: #183052;
+  --border: #325078;
+  --heading: #EAF4FF;     /* Crisp Frost White-Blue */
+  --primary-bg: #2A639A;
+  --primary-hover: #3678B8;
+  --primary-fg: #FFFFFF;
+  --accent: #F4C97A;      /* Candlelight Gold */
+  --gold: #F4C97A;
+  --navy: #D7E9FF;
+  --text: #EEF5FC;
+  --muted: #A9C0DA;
+  --shadow-soft: 0 14px 36px rgba(3, 12, 26, 0.52);
+  --hero-ambient: radial-gradient(ellipse 90% 62% at 50% 0%, rgba(65, 112, 168, 0.44) 0%, rgba(10, 22, 40, 0) 78%);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.72;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 280ms var(--ease), color 280ms var(--ease);
+}
+
+a {
+  color: var(--heading);
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==================== Top Navigation ==================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 120;
+  background-color: rgba(var(--bg-rgb), 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: background-color 220ms var(--ease), border-color 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+
+.site-header.scrolled,
+.site-header.solid {
+  background-color: rgba(var(--bg-rgb), 0.94);
+  border-bottom-color: var(--border);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.nav-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0.72rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.04rem;
+  color: var(--heading);
+  white-space: nowrap;
+}
+
+.brand-logo {
+  height: 28px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.brand-logo-dark,
+.footer-logo-dark,
+.sheet-logo-dark {
+  display: none;
+}
+
+[data-theme="dark"] .brand-logo-light,
+[data-theme="dark"] .footer-logo-light,
+[data-theme="dark"] .sheet-logo-light,
+[data-theme="snow"] .brand-logo-light,
+[data-theme="snow"] .footer-logo-light,
+[data-theme="snow"] .sheet-logo-light {
+  display: none;
+}
+
+[data-theme="dark"] .brand-logo-dark,
+[data-theme="dark"] .footer-logo-dark,
+[data-theme="dark"] .sheet-logo-dark,
+[data-theme="snow"] .brand-logo-dark,
+[data-theme="snow"] .footer-logo-dark,
+[data-theme="snow"] .sheet-logo-dark {
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nav-link {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text);
+  padding: 0.4rem 0.82rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.nav-link:hover {
+  background-color: var(--surface-tint);
+  color: var(--heading);
+}
+
+.nav-link.active {
+  background-color: var(--primary-bg);
+  color: var(--primary-fg);
+  font-weight: 600;
+}
+
+.nav-link-choir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--heading);
+}
+
+.nav-link-choir:hover {
+  background-color: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-fg);
+}
+
+/* 3-Mode Segmented Theme Switcher (白天 / 夜晚 / 下雪了) */
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-tint);
+  flex-shrink: 0;
+}
+
+.theme-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+
+.theme-seg-btn:hover {
+  color: var(--heading);
+}
+
+.theme-seg-btn[aria-pressed="true"] {
+  background-color: var(--surface);
+  color: var(--heading);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+[data-theme="snow"] .theme-seg-btn[aria-pressed="true"] {
+  background-color: #2A639A;
+  color: #FFFFFF;
+}
+
+[data-theme="snow"] .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 5px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 36px 4px at 8% 0%, rgba(240, 248, 255, 0.75) 60%, transparent 100%),
+    radial-gradient(ellipse 52px 5px at 26% 0%, rgba(232, 244, 255, 0.72) 60%, transparent 100%),
+    radial-gradient(ellipse 40px 4px at 48% 0%, rgba(245, 250, 255, 0.78) 60%, transparent 100%),
+    radial-gradient(ellipse 58px 5px at 72% 0%, rgba(232, 244, 255, 0.72) 60%, transparent 100%),
+    radial-gradient(ellipse 44px 4px at 92% 0%, rgba(240, 248, 255, 0.76) 60%, transparent 100%);
+}
+
+.hide-xs {
+  display: inline;
+}
+
+.only-xs {
+  display: none;
+}
+
+/* ==================== Hero Section with Layered Relief Parallax & Enlarged Tree ==================== */
+.hero {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4.85rem 1rem 2.4rem;
+  background-color: var(--bg);
+  background-image: var(--hero-ambient);
+  overflow: hidden;
+  --px: 0;
+  --py: 0;
+  --ps: 0;
+}
+
+/* Soft Blurred Full-Bleed Side Ambient Backdrop (Creates Edge-to-Edge Layered Depth) */
+.hero-side-backdrop {
+  position: absolute;
+  inset: -4% -6% 18% -6%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  transform: translate3d(calc(var(--px) * -22px), calc(var(--py) * -10px + var(--ps) * 18px), 0) scale(1.06);
+  transition: transform 90ms linear;
+  will-change: transform;
+}
+
+.backdrop-slice {
+  position: absolute;
+  inset: 0;
+  background-position: center 42%;
+  background-size: cover;
+  filter: blur(18px) saturate(1.08);
+  opacity: 0;
+  transition: opacity 520ms var(--ease);
+}
+
+.backdrop-slice-light {
+  background-image: url("xmas-hero-day.jpg");
+  opacity: 0.30;
+}
+
+.backdrop-slice-dark {
+  background-image: url("xmas-hero-night.jpg");
+  opacity: 0;
+}
+
+.backdrop-slice-snow {
+  background-image: url("xmas-hero-snow.jpg");
+  opacity: 0;
+}
+
+[data-theme="dark"] .backdrop-slice-light { opacity: 0; }
+[data-theme="dark"] .backdrop-slice-dark { opacity: 0.42; }
+[data-theme="snow"] .backdrop-slice-light { opacity: 0; }
+[data-theme="snow"] .backdrop-slice-snow { opacity: 0.48; }
+
+.backdrop-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 72% at 50% 44%, rgba(var(--bg-rgb), 0.14) 0%, rgba(var(--bg-rgb), 0.72) 76%, rgba(var(--bg-rgb), 0.98) 100%),
+    linear-gradient(to bottom, rgba(var(--bg-rgb), 0.55) 0%, rgba(var(--bg-rgb), 0.08) 28%, rgba(var(--bg-rgb), 0.85) 86%, rgba(var(--bg-rgb), 1) 100%);
+}
+
+.hero-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  perspective: 1300px;
+}
+
+.hero-parallax-scene {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+}
+
+.hero-artwork {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 525px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.22);
+  -webkit-mask-image: radial-gradient(ellipse 96% 94% at 50% 48%, #000 72%, rgba(0, 0, 0, 0.6) 90%, transparent 100%);
+  mask-image: radial-gradient(ellipse 96% 94% at 50% 48%, #000 72%, rgba(0, 0, 0, 0.6) 90%, transparent 100%);
+  transform:
+    translate3d(calc(var(--px) * 9px), calc(var(--py) * 5px + var(--ps) * 8px), 0)
+    rotateY(calc(var(--px) * 2.2deg))
+    rotateX(calc(var(--py) * -1.4deg));
+  transition: transform 110ms linear, box-shadow 360ms var(--ease);
+  will-change: transform;
+}
+
+[data-theme="dark"] .hero-artwork,
+[data-theme="snow"] .hero-artwork {
+  box-shadow: 0 26px 64px rgba(2, 8, 22, 0.58);
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 44%;
+  pointer-events: none;
+  transition: opacity 480ms var(--ease);
+}
+
+.hero-img-light { opacity: 1; }
+.hero-img-dark { opacity: 0; }
+.hero-img-snow { opacity: 0; }
+
+[data-theme="dark"] .hero-img-light { opacity: 0; }
+[data-theme="dark"] .hero-img-dark { opacity: 1; }
+[data-theme="dark"] .hero-img-snow { opacity: 0; }
+
+[data-theme="snow"] .hero-img-light { opacity: 0; }
+[data-theme="snow"] .hero-img-dark { opacity: 0; }
+[data-theme="snow"] .hero-img-snow { opacity: 1; }
+
+.hero-edge-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to right,
+      rgba(var(--bg-rgb), 0.94) 0%,
+      rgba(var(--bg-rgb), 0) 11%,
+      rgba(var(--bg-rgb), 0) 89%,
+      rgba(var(--bg-rgb), 0.94) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(var(--bg-rgb), 0.35) 0%,
+      rgba(var(--bg-rgb), 0) 12%,
+      rgba(var(--bg-rgb), 0) 80%,
+      rgba(var(--bg-rgb), 0.85) 93%,
+      rgba(var(--bg-rgb), 1) 100%
+    );
+}
+
+.hero-bottom-blur {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
+  pointer-events: none;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 58%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 58%, #000 100%);
+  background: linear-gradient(to bottom, rgba(var(--bg-rgb), 0) 0%, rgba(var(--bg-rgb), 0.95) 100%);
+}
+
+/* Sky Ambient Layer (Day Snowflakes/Sparkles + Night Twinkling Stars & Petite Shooting Stars) */
+.hero-sky-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.sky-twinkle-star {
+  position: absolute;
+  border-radius: 50%;
+  background-color: #FFF9E6;
+  box-shadow: 0 0 6px 1px rgba(245, 215, 142, 0.78);
+  animation: starTwinkle 3.4s ease-in-out infinite;
+  opacity: 0;
+}
+
+[data-theme="dark"] .sky-twinkle-star {
+  opacity: 0.8;
+}
+
+[data-theme="snow"] .sky-twinkle-star {
+  opacity: 0.55;
+  box-shadow: 0 0 8px 2px rgba(210, 236, 255, 0.75);
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.85); }
+  50% { opacity: 0.95; transform: scale(1.25); }
+}
+
+.sky-meteor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 1.3px;
+  border-radius: 999px;
+  transform-origin: left center;
+  will-change: transform, opacity;
+  background: linear-gradient(90deg, rgba(242, 210, 139, 0) 0%, rgba(242, 210, 139, 0.48) 60%, #FFFDF5 100%);
+}
+
+.sky-meteor::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 2.6px;
+  height: 2.6px;
+  margin-top: -1.3px;
+  border-radius: 50%;
+  background: #FFFDF7;
+  box-shadow: 0 0 6px 1px rgba(245, 215, 142, 0.8);
+}
+
+.snow-flake {
+  position: fixed;
+  top: -12px;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 90;
+  will-change: transform, opacity;
+}
+
+/* ==================== Foreground Parallax Enlarged Watercolor Christmas Tree ==================== */
+.tree-fg-layer {
+  position: absolute;
+  left: 7.5%;
+  bottom: 2.5%;
+  height: 87%;
+  aspect-ratio: 580 / 900;
+  z-index: 10;
+  pointer-events: none;
+  transform-origin: center bottom;
+  transform: translate3d(calc(var(--px) * 24px), calc(var(--py) * 12px - var(--ps) * 14px), 28px);
+  transition: transform 95ms linear, filter 400ms var(--ease);
+  will-change: transform;
+  filter: drop-shadow(0 16px 22px rgba(20, 32, 24, 0.34));
+}
+
+[data-theme="dark"] .tree-fg-layer {
+  filter: brightness(0.92) contrast(1.06) drop-shadow(0 18px 28px rgba(0, 0, 0, 0.62));
+}
+
+[data-theme="snow"] .tree-fg-layer {
+  filter: brightness(0.98) contrast(1.04) saturate(0.92) drop-shadow(0 18px 30px rgba(4, 14, 30, 0.68));
+}
+
+.tree-cutout-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Soft wintry snow frosting glow on the enlarged tree in Snow mode */
+.tree-snow-dust {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms var(--ease);
+  background:
+    radial-gradient(ellipse 30% 10% at 50% 16%, rgba(255, 255, 255, 0.65) 0%, transparent 72%),
+    radial-gradient(ellipse 26% 7% at 38% 34%, rgba(240, 249, 255, 0.62) 0%, transparent 74%),
+    radial-gradient(ellipse 26% 7% at 62% 36%, rgba(240, 249, 255, 0.58) 0%, transparent 74%),
+    radial-gradient(ellipse 30% 7% at 30% 52%, rgba(240, 249, 255, 0.56) 0%, transparent 76%),
+    radial-gradient(ellipse 30% 7% at 70% 54%, rgba(240, 249, 255, 0.56) 0%, transparent 76%),
+    radial-gradient(ellipse 38% 8% at 24% 72%, rgba(240, 249, 255, 0.52) 0%, transparent 76%),
+    radial-gradient(ellipse 38% 8% at 74% 73%, rgba(240, 249, 255, 0.52) 0%, transparent 76%),
+    radial-gradient(ellipse 46% 9% at 50% 85%, rgba(240, 249, 255, 0.55) 0%, transparent 78%);
+}
+
+[data-theme="snow"] .tree-snow-dust {
+  opacity: 1;
+}
+
+/* Interactive Clickable Hotspot locked inside enlarged tree layer */
+.tree-hotspot {
+  position: absolute;
+  inset: 4% 8% 4% 8%;
+  z-index: 12;
+  background: transparent;
+  border: none;
+  border-radius: 44% 44% 16% 16%;
+  cursor: pointer;
+  pointer-events: auto;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  outline: none;
+}
+
+.tree-hotspot:focus-visible {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+
+.tree-hint-pill {
+  margin-top: -22px;
+  padding: 0.24rem 0.68rem;
+  border-radius: 999px;
+  background-color: rgba(166, 38, 46, 0.94);
+  color: #FFFDF5;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  animation: gentleBounce 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .tree-hint-pill {
+  background-color: rgba(217, 173, 91, 0.95);
+  color: #0B1526;
+}
+
+[data-theme="snow"] .tree-hint-pill {
+  background-color: rgba(235, 246, 255, 0.94);
+  color: #0A1628;
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Tree Interactive Lighting Overlay locked to xmas-tree-cutout.png */
+.tree-fx-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.tree-star-halo {
+  position: absolute;
+  left: 50.2%;
+  top: 6.2%;
+  width: 82px;
+  height: 82px;
+  margin-left: -41px;
+  margin-top: -41px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 180, 0.96) 0%, rgba(245, 198, 72, 0.48) 44%, transparent 72%);
+  animation: starHaloPulse 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes starHaloPulse {
+  from { transform: scale(0.84); opacity: 0.65; }
+  to { transform: scale(1.36); opacity: 1; }
+}
+
+.tree-bulb {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  margin-top: -5px;
+  border-radius: 50%;
+  animation: bulbTwinkle 1.15s ease-in-out infinite alternate;
+}
+
+@keyframes bulbTwinkle {
+  0% { opacity: 0.34; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1.32); }
+}
+
+.tree-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.05rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+/* Foreground Parallax Watercolor Gift Piles (Left under tree + Right courtyard) */
+.gifts-fg-layer {
+  position: absolute;
+  bottom: -2.2%;
+  z-index: 11;
+  pointer-events: none;
+  transform-origin: center bottom;
+  transform: translate3d(calc(var(--px) * 28px), calc(var(--py) * 14px - var(--ps) * 16px), 34px);
+  transition: transform 90ms linear, filter 380ms var(--ease);
+  will-change: transform;
+  filter: drop-shadow(0 12px 18px rgba(20, 26, 20, 0.28));
+}
+
+.gifts-fg-layer img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.gifts-left {
+  left: 4.2%;
+  width: 28.5%;
+}
+
+.gifts-right {
+  right: 3.2%;
+  width: 23.2%;
+  bottom: -1.8%;
+}
+
+[data-theme="dark"] .gifts-fg-layer {
+  filter: brightness(0.88) contrast(1.06) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.62));
+}
+
+[data-theme="snow"] .gifts-fg-layer {
+  filter: brightness(0.95) contrast(1.04) saturate(0.92) drop-shadow(0 14px 24px rgba(4, 14, 30, 0.64));
+}
+
+[data-theme="snow"] .gifts-fg-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 26% 12% at 22% 18%, rgba(255, 255, 255, 0.58) 0%, transparent 72%),
+    radial-gradient(ellipse 24% 12% at 76% 22%, rgba(255, 255, 255, 0.55) 0%, transparent 72%),
+    radial-gradient(ellipse 30% 12% at 50% 42%, rgba(240, 249, 255, 0.45) 0%, transparent 74%);
+}
+
+.sound-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--heading);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sound-toggle-btn[aria-pressed="false"] {
+  opacity: 0.62;
+}
+
+/* Snow-Capped UI Accents (Visible ONLY in [data-theme="snow"]) */
+.snow-title-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.has-snow-cap {
+  position: relative;
+}
+
+.snow-cap {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+
+[data-theme="snow"] .snow-cap {
+  display: block;
+}
+
+/* Soft organic wavy winter snow drift crowning the main title */
+.snow-cap-title {
+  top: -10px;
+  left: 6%;
+  right: 6%;
+  height: 16px;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 22' preserveAspectRatio='none'%3E%3Cpath d='M0,18 C18,6 42,4 66,13 C92,2 132,1 162,12 C188,4 226,3 254,13 C280,5 318,5 360,18 C340,21 310,20 282,19 C248,22 214,20 180,19 C140,22 96,20 62,19 C34,21 14,21 0,18 Z' fill='%23F4F9FF' fill-opacity='0.94'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 2px 4px rgba(8, 22, 46, 0.42));
+}
+
+[data-theme="snow"] .hero-title {
+  text-shadow: 0 2px 14px rgba(186, 224, 255, 0.32);
+}
+
+/* Cozy rounded snow cap sitting naturally atop pill buttons (zero sharp edges) */
+.snow-cap-btn {
+  top: -6px;
+  left: 18px;
+  right: 18px;
+  height: 12px;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 16' preserveAspectRatio='none'%3E%3Cpath d='M4,12 C24,2 58,1 86,8 C114,0 156,1 184,9 C198,6 210,7 216,12 C202,15 170,13 140,14 C104,15 70,13 38,14 C18,14 8,14 4,12 Z' fill='%23F4F9FF' fill-opacity='0.95'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 2px 3px rgba(6, 18, 38, 0.32));
+}
+
+.snow-cap-btn-sm {
+  top: -5px;
+  left: 16px;
+  right: 16px;
+  height: 10px;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cpath d='M4,11 C24,2 52,2 76,8 C100,1 132,2 156,11 C142,13 114,12 86,13 C54,13 22,13 4,11 Z' fill='%23F0F7FF' fill-opacity='0.92'/%3E%3C/svg%3E");
+}
+
+/* Crisp wavy snow drift topping each countdown card */
+.snow-cap-card {
+  top: -6px;
+  left: 4px;
+  right: 4px;
+  height: 12px;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'%3E%3Cpath d='M2,12 C16,2 38,2 56,9 C74,1 98,2 118,12 C104,15 80,13 58,14 C36,15 16,14 2,12 Z' fill='%23F4F9FF' fill-opacity='0.95'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 2px 3px rgba(4, 14, 30, 0.36));
+}
+
+/* Hero Copy */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  text-align: center;
+  margin-top: 0.5rem;
+  padding: 0 0.75rem;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(2rem, 5.2vw, 3.25rem);
+  line-height: 1.18;
+  color: var(--heading);
+}
+
+.hero-subtitle-org {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hero-sub {
+  margin: 0.7rem auto 1.45rem;
+  max-width: 50ch;
+  color: var(--muted);
+  font-size: var(--fs-body);
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* ==================== Buttons ==================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.65rem;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--primary-bg);
+  color: var(--primary-fg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+  transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--heading);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.btn-secondary:hover {
+  background-color: var(--surface-tint);
+  border-color: var(--heading);
+  transform: translateY(-1px);
+}
+
+.btn-print {
+  padding: 0.58rem 1.15rem;
+  font-size: var(--fs-sm);
+}
+
+/* ==================== Containers & Sections ==================== */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.2rem;
+}
+
+.section {
+  padding: 3.1rem 0;
+}
+
+.section-tinted {
+  background-color: var(--surface-tint);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.section-desc {
+  margin: 0 0 1.65rem;
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+.center-action-row {
+  text-align: center;
+  margin-top: 1.75rem;
+}
+
+/* Countdown */
+.countdown-wrap {
+  padding: 1.25rem 0 2.25rem;
+  text-align: center;
+}
+
+.countdown-date {
+  margin: 0 0 0.85rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(64px, 110px));
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.cd-item {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem 0.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.cd-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 4.4vw, 2.2rem);
+  font-weight: 700;
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.cd-label {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+/* Homepage 3 Song Preview Cards */
+.song-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.song-preview-card {
+  display: block;
+  padding: 1.35rem 1.25rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary-bg);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.song-preview-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+}
+
+.song-num {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.song-preview-card h3 {
+  margin: 0.3rem 0 0.15rem;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--heading);
+}
+
+.song-en {
+  margin: 0 0 0.65rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.song-order {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Map */
+.map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.map-frame-wrap {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  height: 230px;
+}
+
+.map-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.address-line {
+  margin: 0.3rem 0;
+}
+
+.address-muted {
+  margin: 0 0 1.15rem;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* Footer */
+.site-footer {
+  padding: 2.25rem 1.2rem 2.75rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.footer-logo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.footer-logo {
+  width: 168px;
+  height: auto;
+}
+
+.footer-blessing {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+/* ==================== Choir Sheet Page (choir.html) ==================== */
+.page-offset {
+  padding-top: 5.2rem;
+}
+
+.choir-main {
+  padding-bottom: 3rem;
+}
+
+.choir-toolbar {
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.85rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.choir-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.filter-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background-color: var(--surface-tint);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.filter-tab {
+  padding: 0.42rem 0.85rem;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-tab[aria-selected="true"] {
+  background-color: var(--surface);
+  color: var(--heading);
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.choir-tools-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.font-sizer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-tint);
+}
+
+.size-btn {
+  border: none;
+  background-color: var(--surface);
+  color: var(--heading);
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.size-label {
+  min-width: 44px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.song-jump-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.15rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.song-jump-row a {
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.song-jump-row a:hover {
+  text-decoration: underline;
+}
+
+.choir-tip {
+  margin: 0 0 1.4rem;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Individual Song Sheet */
+.song-sheet {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: clamp(0.85rem, 2.2vw, 1.45rem);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  scroll-margin-top: 5.5rem;
+}
+
+.sheet-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.sheet-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sheet-logo-sm {
+  height: 18px;
+  width: auto;
+}
+
+.song-header {
+  text-align: center;
+  margin-bottom: 0.55rem;
+}
+
+.song-title {
+  display: inline;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: calc(clamp(1.32rem, 2.8vw, 1.65rem) * var(--lyric-scale));
+  color: var(--heading);
+  line-height: 1.15;
+}
+
+.song-en-title {
+  display: inline;
+  margin: 0 0 0 0.55rem;
+  font-family: Georgia, serif;
+  font-size: calc(0.95rem * var(--lyric-scale));
+  color: var(--muted);
+  font-style: italic;
+}
+
+.song-meta {
+  margin: 0.18rem 0 0.38rem;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.sing-order-banner {
+  display: inline-block;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--surface-tint);
+  border: 1.2px solid var(--gold);
+  font-size: calc(0.84rem * var(--lyric-scale));
+  color: var(--heading);
+  font-weight: 600;
+}
+
+/* Large Senior-Friendly Simplified Chinese & English Lyrics */
+.lyrics-block {
+  display: grid;
+  gap: 0.95rem;
+  margin-bottom: 1.45rem;
+}
+
+.verse-card {
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  background-color: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--heading);
+}
+
+.verse-card.verse-en {
+  border-left-color: var(--gold);
+}
+
+.verse-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+}
+
+.verse-badge {
+  display: inline-block;
+  padding: 0.14rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--heading);
+  color: var(--bg);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.verse-badge.badge-en {
+  background-color: var(--gold);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .verse-badge.badge-en,
+[data-theme="snow"] .verse-badge.badge-en {
+  color: #0B1526;
+}
+
+.verse-tag {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.lyric-zh {
+  margin: 0.12rem 0;
+  font-size: calc(clamp(1.28rem, 3.2vw, 1.58rem) * var(--lyric-scale));
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text);
+  letter-spacing: 0.03em;
+}
+
+.lyric-en {
+  margin: 0.14rem 0;
+  font-size: calc(clamp(1.06rem, 2.5vw, 1.24rem) * var(--lyric-scale));
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.lyric-refrain {
+  margin-top: 0.35rem;
+  color: var(--heading);
+}
+
+/* Final Scripture Callout (Song 2) */
+.scripture-box {
+  padding: 1.1rem 1.35rem;
+  border-radius: 14px;
+  background-color: var(--surface);
+  border: 2px solid var(--accent);
+  text-align: center;
+}
+
+.scripture-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.scripture-zh {
+  margin: 0.15rem 0;
+  font-family: var(--font-serif);
+  font-size: calc(clamp(1.26rem, 3.1vw, 1.52rem) * var(--lyric-scale));
+  font-weight: 700;
+  color: var(--heading);
+  line-height: 1.55;
+}
+
+.scripture-en {
+  margin: 0.35rem 0 0;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: calc(1.08rem * var(--lyric-scale));
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* Score Figures (Always White Background for Music Readability) */
+.score-figure {
+  margin: 1.25rem 0 0;
+  padding: 0.85rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.score-caption {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+  text-align: center;
+}
+
+.score-caption-gap {
+  margin-top: 1.15rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed #CBD5E1;
+}
+
+.score-img {
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.choir-wide-container {
+  max-width: 1020px;
+}
+
+.score-figure.score-primary-view {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.edited-sheet-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.scripture-before-song3 {
+  margin-bottom: 1.15rem;
+}
+
+/* Default Score View hides the pure-text alt cards */
+body[data-view="score"] .lyrics-alt-view {
+  display: none !important;
+}
+
+/* Lyrics-Only View hides the score image and shows HUGE text cards */
+body[data-view="lyrics"] .score-primary-view {
+  display: none !important;
+}
+
+body[data-view="lyrics"] .lyric-zh {
+  font-size: calc(clamp(1.5rem, 3.8vw, 1.95rem) * var(--lyric-scale));
+  line-height: 1.72;
+}
+
+body[data-view="lyrics"] .lyric-en {
+  font-size: calc(clamp(1.2rem, 2.8vw, 1.48rem) * var(--lyric-scale));
+  line-height: 1.62;
+}
+
+/* ==================== Interactive Click Particles ==================== */
+.sparkle-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.sparkle-particle {
+  position: fixed;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.22));
+}
+
+.tree-blessing-toast {
+  position: fixed;
+  pointer-events: none;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--heading);
+  background-color: rgba(var(--bg-rgb), 0.92);
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  padding: 0.28rem 0.85rem;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  z-index: 9999;
+  animation: toastFloat 1.9s var(--ease) forwards;
+}
+
+@keyframes toastFloat {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.82); }
+  18% { opacity: 1; transform: translate(-50%, -18px) scale(1.02); }
+  75% { opacity: 1; transform: translate(-50%, -44px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -68px) scale(0.95); }
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 620ms var(--ease), transform 620ms var(--ease);
+}
+
+.js-ready .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* ==================== Mobile Refinements ==================== */
+@media (max-width: 720px) {
+  .hide-xs {
+    display: none;
+  }
+  .only-xs {
+    display: inline;
+  }
+  .nav-inner {
+    padding: 0.58rem 0.72rem;
+    gap: 0.35rem;
+  }
+  .brand {
+    font-size: 0.88rem;
+    gap: 0.35rem;
+  }
+  .brand-logo {
+    height: 22px;
+  }
+  .nav-link {
+    padding: 0.34rem 0.58rem;
+    font-size: 0.8rem;
+  }
+  .theme-seg-btn {
+    padding: 0.25rem 0.42rem;
+    font-size: 0.72rem;
+    gap: 0.14rem;
+  }
+  .seg-label {
+    display: none;
+  }
+  .hero {
+    padding: 4.15rem 0.35rem 2rem;
+  }
+  .hero-artwork {
+    border-radius: 10px;
+  }
+  .tree-fg-layer {
+    left: 2.5%;
+    bottom: 2%;
+    height: 82%;
+  }
+  .gifts-left {
+    left: 0.5%;
+    width: 34%;
+    bottom: -3.5%;
+  }
+  .gifts-right {
+    right: 0.8%;
+    width: 28%;
+    bottom: -3%;
+  }
+  .tree-status-bar {
+    margin-top: 1.2rem;
+  }
+  .tree-bulb {
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    margin-top: -3px;
+  }
+  .tree-star-halo {
+    width: 48px;
+    height: 48px;
+    margin-left: -24px;
+    margin-top: -24px;
+  }
+  .tree-hint-pill {
+    font-size: 0.65rem;
+    padding: 0.16rem 0.45rem;
+    margin-top: -18px;
+  }
+  .countdown-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.45rem;
+  }
+  .song-preview-grid {
+    grid-template-columns: 1fr;
+  }
+  .map-grid {
+    grid-template-columns: 1fr;
+  }
+  .verse-card {
+    padding: 0.85rem 0.9rem;
+  }
+  .choir-toolbar {
+    padding: 0.85rem;
+  }
+  .btn-print {
+    width: 100%;
+  }
+}
+
+/* Extra-compact single-line navbar spacing on narrow phones (320px–430px) */
+@media (max-width: 430px) {
+  .nav-inner {
+    padding: 0.52rem 0.55rem;
+    gap: 0.25rem;
+  }
+  .brand span {
+    display: none;
+  }
+  .brand-logo {
+    height: 24px;
+  }
+  .nav-links {
+    gap: 0.28rem;
+  }
+  .nav-link {
+    padding: 0.32rem 0.56rem;
+    font-size: 0.78rem;
+  }
+  .theme-seg-btn {
+    padding: 0.24rem 0.42rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* ==================== A4 PRINT STYLES (Clean White Paper, Large Print, 1 Song Per Page Flow) ==================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 5mm 6mm;
+  }
+  html,
+  body,
+  .choir-main,
+  .page-offset {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  body {
+    line-height: 1.25;
+  }
+  .no-print,
+  .site-header,
+  .sparkle-layer,
+  .snow-flake,
+  .snow-cap,
+  .hero-side-backdrop,
+  .tree-fg-layer,
+  .gifts-fg-layer,
+  .choir-toolbar,
+  .choir-tip,
+  .site-footer {
+    display: none !important;
+  }
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .song-sheet {
+    background: #FFFFFF !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+  .song-sheet-last {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  .sheet-logo-light {
+    display: block !important;
+    height: 15px !important;
+  }
+  .sheet-logo-dark {
+    display: none !important;
+  }
+  .sheet-top-bar {
+    padding-bottom: 2pt !important;
+    margin-bottom: 3pt !important;
+    font-size: 7pt !important;
+    border-bottom: 0.6pt solid #CBD5E1 !important;
+    color: #475569 !important;
+  }
+  .song-header {
+    margin-bottom: 3pt !important;
+  }
+  .song-title {
+    color: #000000 !important;
+    font-size: 14.5pt !important;
+  }
+  .song-en-title {
+    color: #334155 !important;
+    font-size: 9.5pt !important;
+  }
+  .song-meta {
+    font-size: 7pt !important;
+    margin: 1pt 0 2pt !important;
+    color: #475569 !important;
+  }
+  .sing-order-banner {
+    background: #F1F5F9 !important;
+    border: 0.8pt solid #000000 !important;
+    color: #000000 !important;
+    font-size: 8.5pt !important;
+    padding: 1.5pt 8pt !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .lyrics-block {
+    gap: 5pt !important;
+    margin-bottom: 6pt !important;
+  }
+  .verse-card {
+    background: #FFFFFF !important;
+    border: 0.8pt solid #94A3B8 !important;
+    border-left: 3pt solid #000000 !important;
+    padding: 5pt 8pt !important;
+    break-inside: avoid;
+  }
+  .verse-badge {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .verse-tag,
+  .lyric-zh,
+  .lyric-en,
+  .lyric-refrain {
+    color: #000000 !important;
+  }
+  .lyric-zh {
+    font-size: calc(13.5pt * var(--lyric-scale)) !important;
+    line-height: 1.38 !important;
+  }
+  .lyric-en {
+    font-size: calc(10.5pt * var(--lyric-scale)) !important;
+    line-height: 1.35 !important;
+  }
+  .scripture-box {
+    border: 1.5pt solid #000000 !important;
+    padding: 6pt 8pt !important;
+    break-inside: avoid;
+  }
+  .scripture-label,
+  .scripture-zh,
+  .scripture-en {
+    color: #000000 !important;
+  }
+  .scripture-zh {
+    font-size: calc(13pt * var(--lyric-scale)) !important;
+  }
+  .scripture-en {
+    font-size: calc(10pt * var(--lyric-scale)) !important;
+  }
+  .score-figure.score-primary-view {
+    border: none !important;
+    padding: 0 !important;
+    margin: 4pt 0 0 !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    text-align: center !important;
+  }
+  .edited-sheet-img {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 236mm !important;
+    margin: 0 auto !important;
+    object-fit: contain !important;
+  }
+  #song-1 .edited-sheet-img {
+    max-height: 254mm !important;
+  }
+  #song-2 .edited-sheet-img {
+    max-height: 256mm !important;
+  }
+  #song-3 .edited-sheet-img {
+    max-height: 230mm !important;
+  }
+  .scripture-before-song3 {
+    margin-bottom: 4pt !important;
+    padding: 3pt 8pt !important;
+  }
+  .scripture-before-song3 .scripture-zh {
+    font-size: 11.5pt !important;
+    line-height: 1.3 !important;
+  }
+  .scripture-before-song3 .scripture-en {
+    font-size: 9pt !important;
+    margin-top: 1pt !important;
+  }
+  /* Pure lyrics view prints HUGE readable text for seniors */
+  body[data-view="lyrics"] .song-title {
+    font-size: 25pt !important;
+  }
+  body[data-view="lyrics"] .verse-card {
+    padding: 10pt 12pt !important;
+  }
+  body[data-view="lyrics"] .lyric-zh {
+    font-size: calc(19pt * var(--lyric-scale)) !important;
+    line-height: 1.6 !important;
+  }
+  body[data-view="lyrics"] .lyric-en {
+    font-size: calc(14pt * var(--lyric-scale)) !important;
+    line-height: 1.5 !important;
+  }
+}
