@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>打印二维码海报（A4 直贴版）· ASCMC 2026 圣诞节</title>
+  <link rel="icon" type="image/png" href="assets/logo-mark-light.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #164438;
+      --red: #A6262E;
+      --gold: #C49A45;
+      --cream: #FAF6EF;
+      --muted: #50606D;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #EAE3D5;
+      color: #1E293B;
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.25rem 1rem 2.5rem;
+    }
+
+    /* Screen-only control bar */
+    .toolbar {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      padding: 0.75rem 1.1rem;
+      background: #FFFFFF;
+      border: 1px solid #E2D5C1;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(22, 68, 56, 0.08);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.56rem 1.1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-back {
+      background: #F4EFE6;
+      color: var(--green);
+      border-color: #D8CBB6;
+    }
+
+    .btn-print {
+      background: var(--red);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(166, 38, 46, 0.25);
+    }
+
+    /* A4 Poster Canvas */
+    .poster {
+      width: 100%;
+      max-width: 780px;
+      aspect-ratio: 210 / 297;
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 22px 54px rgba(22, 68, 56, 0.16);
+      display: flex;
+    }
+
+    .poster-frame {
+      flex: 1;
+      background: #FFFFFF;
+      border: 6px solid var(--green);
+      border-radius: 26px;
+      padding: 10px;
+      display: flex;
+    }
+
+    .poster-inner {
+      flex: 1;
+      border: 2.5px solid var(--gold);
+      border-radius: 18px;
+      padding: clamp(22px, 4vw, 44px) clamp(18px, 3.8vw, 40px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .poster-logo {
+      height: clamp(54px, 7.5vw, 76px);
+      width: auto;
+      display: block;
+      margin: 0 auto 0.65rem;
+    }
+
+    .poster-org {
+      margin: 0 0 0.45rem;
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.08em;
+    }
+
+    .poster-title {
+      margin: 0;
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-size: clamp(1.8rem, 4.4vw, 2.75rem);
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1.22;
+      letter-spacing: 0.04em;
+    }
+
+    .poster-subtitle {
+      margin: 0.6rem 0 0;
+      font-size: clamp(0.95rem, 2.1vw, 1.18rem);
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .poster-qr-box {
+      padding: clamp(14px, 2.4vw, 24px);
+      background: #FFFFFF;
+      border: 2.5px solid var(--gold);
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(22, 68, 56, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .poster-qr-img {
+      width: min(440px, 64vw);
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      height: auto;
+      display: block;
+    }
+
+    .poster-bottom {
+      width: 100%;
+    }
+
+    .poster-scan-tip {
+      margin: 0 0 0.45rem;
+      font-family: "Noto Serif SC", Georgia, serif;
+      font-size: clamp(1.15rem, 2.6vw, 1.48rem);
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .poster-url {
+      margin: 0 0 0.9rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: clamp(0.82rem, 1.9vw, 1.04rem);
+      font-weight: 600;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .poster-divider {
+      width: 68%;
+      height: 1.5px;
+      margin: 0 auto 0.85rem;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .poster-verse {
+      margin: 0;
+      font-size: clamp(0.88rem, 1.9vw, 1.05rem);
+      color: var(--green);
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .poster-verse-en {
+      margin: 0.25rem 0 0;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: clamp(0.78rem, 1.6vw, 0.94rem);
+      color: var(--muted);
+    }
+
+    /* Full-Page A4 Print Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      .no-print, .toolbar {
+        display: none !important;
+      }
+      .poster {
+        max-width: 100% !important;
+        width: 100% !important;
+        height: 279mm !important;
+        aspect-ratio: auto !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+      }
+      .poster-frame {
+        border: 4pt solid #164438 !important;
+        border-radius: 16pt !important;
+        padding: 4pt !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .poster-inner {
+        border: 1.8pt solid #C49A45 !important;
+        border-radius: 12pt !important;
+        padding: 12mm 10mm !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .poster-logo {
+        height: 22mm !important;
+        margin-bottom: 3mm !important;
+      }
+      .poster-org {
+        font-size: 14pt !important;
+        margin-bottom: 2mm !important;
+        color: #A6262E !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .poster-title {
+        font-size: 30pt !important;
+        color: #164438 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .poster-subtitle {
+        font-size: 13pt !important;
+        margin-top: 3mm !important;
+      }
+      .poster-qr-box {
+        padding: 7mm !important;
+        border: 1.8pt solid #C49A45 !important;
+        border-radius: 14pt !important;
+        box-shadow: none !important;
+      }
+      .poster-qr-img {
+        width: 126mm !important;
+        height: 126mm !important;
+      }
+      .poster-scan-tip {
+        font-size: 17pt !important;
+        color: #164438 !important;
+      }
+      .poster-url {
+        font-size: 12pt !important;
+        margin-bottom: 5mm !important;
+      }
+      .poster-verse {
+        font-size: 12pt !important;
+        color: #164438 !important;
+      }
+      .poster-verse-en {
+        font-size: 10.5pt !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <a class="btn btn-back" href="choir.html">← 返回诗班歌本</a>
+      <span>A4 竖版直贴海报 · 打印后可直接张贴在教堂门口 / 报告板</span>
+    </div>
+    <button type="button" class="btn btn-print" onclick="window.print()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 9V2h12v7"></path>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      <span>直接打印 A4 海报</span>
+    </button>
+  </div>
+
+  <main class="poster" aria-label="2026年圣诞节线上专页二维码打印海报">
+    <div class="poster-frame">
+      <div class="poster-inner">
+        <header class="poster-top">
+          <img class="poster-logo" src="assets/logo-mark-light.png" alt="ASCMC 教会徽标" />
+          <p class="poster-org">亚罗士打华人卫理公会（ASCMC）</p>
+          <h1 class="poster-title">2026年圣诞节<br />线上专页与诗班歌本</h1>
+          <p class="poster-subtitle">手机扫码即可浏览圣诞主页、大字简体简谱与五线谱</p>
+        </header>
+
+        <div class="poster-qr-box">
+          <img class="poster-qr-img" src="assets/qr-ascmc-christmas-2026.png" alt="https://ascmc-christmas-2026.vercel.app/ 高清二维码" />
+        </div>
+
+        <footer class="poster-bottom">
+          <p class="poster-scan-tip">请打开手机相机 / 微信扫一扫</p>
+          <p class="poster-url">https://ascmc-christmas-2026.vercel.app/</p>
+          <div class="poster-divider" aria-hidden="true"></div>
+          <p class="poster-verse">“在至高之处荣耀归与神！在地上平安归与他所喜悦的人！”（路 2:14）</p>
+          <p class="poster-verse-en">&ldquo;Glory to God in the highest, and on earth peace to men on whom His favor rests.&rdquo;</p>
+        </footer>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
