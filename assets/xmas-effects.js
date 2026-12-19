@@ -209,9 +209,16 @@
     themeListeners.push(restartSnowLoop);
   }
 
-  /* 6. Night Sky Twinkling Stars & Petite Slow Shooting Stars */
+  /* 6. Hero Sky FX: Day Roof-Arcing Birds (L→R then R→L) & Night Twinkling / Shooting Stars */
   const heroSky = document.getElementById("hero-sky-fx");
   if (heroSky) {
+    const dayLayer = document.createElement("div");
+    dayLayer.className = "sky-layer sky-layer-day";
+    const nightLayer = document.createElement("div");
+    nightLayer.className = "sky-layer sky-layer-night";
+    heroSky.appendChild(dayLayer);
+    heroSky.appendChild(nightLayer);
+
     [
       [13, 14, 2.2, 0.2], [24, 9, 1.8, 1.1], [34, 15, 2.4, 2.3],
       [67, 12, 2.0, 0.7], [78, 17, 2.5, 1.8], [88, 9, 1.9, 2.9],
@@ -224,8 +231,125 @@
       s.style.width = `${sz}px`;
       s.style.height = `${sz}px`;
       s.style.animationDelay = `${delay}s`;
-      heroSky.appendChild(s);
+      nightLayer.appendChild(s);
     });
+
+    // Gentle daytime bird flock arcing slowly above the church roof peak (L→R then R→L)
+    const BIRD_SVG = (flapDur, flapDelay) =>
+      `<svg class="sky-bird-svg" viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg">` +
+      `<path class="bird-wing bird-wing-l" style="animation-duration:${flapDur}s;animation-delay:${flapDelay}s" d="M16 12.5 C11.5 6.2, 5.5 4.8, 1.2 8.2 C6.2 7.6, 11.2 9.4, 16 14.2 Z" fill="currentColor"/>` +
+      `<path class="bird-wing bird-wing-r" style="animation-duration:${flapDur}s;animation-delay:${flapDelay}s" d="M16 12.5 C20.5 6.2, 26.5 4.8, 30.8 8.2 C25.8 7.6, 20.8 9.4, 16 14.2 Z" fill="currentColor"/>` +
+      `</svg>`;
+
+    let birdCycleToken = 0;
+    let nextBirdLeftToRight = true;
+    let birdPauseTimer = null;
+
+    function clearDayBirds() {
+      dayLayer.querySelectorAll(".sky-bird").forEach((el) => el.remove());
+    }
+
+    function launchBirdFlockSequential(leftToRight, token, onAllFinished) {
+      if (token !== birdCycleToken || getActiveTheme() !== "light") return;
+      if (document.hidden) {
+        window.setTimeout(() => launchBirdFlockSequential(leftToRight, token, onAllFinished), 1500);
+        return;
+      }
+
+      const flockSize = 3;
+      const baseDur = 17200;
+      let finishedCount = 0;
+
+      for (let i = 0; i < flockSize; i++) {
+        const bird = document.createElement("span");
+        bird.className = "sky-bird";
+        const size = (19 - i * 2.2).toFixed(1);
+        const flapDur = (0.98 + i * 0.11).toFixed(2);
+        const flapDelay = (i * 0.22).toFixed(2);
+        bird.style.width = `${size}px`;
+        bird.style.height = `${(Number(size) * 0.62).toFixed(1)}px`;
+        bird.innerHTML = BIRD_SVG(flapDur, flapDelay);
+        dayLayer.appendChild(bird);
+
+        const trailU = i * 0.032;
+        const vertOffsetRatio = i === 1 ? 0.022 : (i === 2 ? -0.012 : 0);
+        const dur = baseDur + i * 320;
+        const startTs = performance.now() + i * 280;
+
+        const evalArchYRatio = (u) => {
+          const clampedU = Math.max(0, Math.min(1, u));
+          const wingY = 0.255 - 0.01 * clampedU;
+          const archLift = 0.212 * Math.pow(Math.sin(clampedU * Math.PI), 1.15);
+          return wingY - archLift + vertOffsetRatio;
+        };
+
+        const animateBird = (ts) => {
+          if (token !== birdCycleToken) {
+            bird.remove();
+            return;
+          }
+          const elapsed = ts - startTs;
+          if (elapsed < 0) {
+            bird.style.opacity = "0";
+            requestAnimationFrame(animateBird);
+            return;
+          }
+          const t = Math.min(1, elapsed / dur);
+          const w = heroSky.clientWidth || 960;
+          const h = heroSky.clientHeight || 480;
+          const uLead = leftToRight ? 0.03 + t * 0.94 : 0.97 - t * 0.94;
+          const u = leftToRight ? uLead - trailU : uLead + trailU;
+          const px = u * w;
+          const py = evalArchYRatio(u) * h + Math.sin(t * Math.PI * 3.0 + i) * 3.2;
+
+          const du = leftToRight ? 0.02 : -0.02;
+          const dyPx = (evalArchYRatio(u + du) - evalArchYRatio(u)) * h;
+          const dxPx = Math.abs(du * w) || 1;
+          const pitchDeg = Math.max(-12, Math.min(10, (Math.atan2(dyPx, dxPx) * 180) / Math.PI * 0.65));
+
+          let op = 0.76;
+          if (t < 0.12) op = (t / 0.12) * 0.76;
+          else if (t > 0.88) op = ((1 - t) / 0.12) * 0.76;
+
+          const flip = leftToRight ? 1 : -1;
+          bird.style.opacity = Math.max(0, op).toFixed(3);
+          bird.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) scaleX(${flip}) rotate(${pitchDeg.toFixed(1)}deg)`;
+
+          if (t < 1) {
+            requestAnimationFrame(animateBird);
+          } else {
+            bird.remove();
+            finishedCount += 1;
+            if (finishedCount === flockSize && typeof onAllFinished === "function") {
+              onAllFinished();
+            }
+          }
+        };
+        requestAnimationFrame(animateBird);
+      }
+    }
+
+    function runNextBirdPass(token) {
+      if (token !== birdCycleToken || getActiveTheme() !== "light") return;
+      const dir = nextBirdLeftToRight;
+      nextBirdLeftToRight = !nextBirdLeftToRight;
+      launchBirdFlockSequential(dir, token, () => {
+        birdPauseTimer = window.setTimeout(() => runNextBirdPass(token), 2400);
+      });
+    }
+
+    function syncSkyForTheme(mode) {
+      birdCycleToken += 1;
+      if (birdPauseTimer) window.clearTimeout(birdPauseTimer);
+      clearDayBirds();
+      if (mode === "light") {
+        nextBirdLeftToRight = true;
+        birdPauseTimer = window.setTimeout(() => runNextBirdPass(birdCycleToken), 700);
+      }
+    }
+
+    syncSkyForTheme(getActiveTheme());
+    themeListeners.push(syncSkyForTheme);
 
     const lanes = [
       { x0: 0.10, y0: 0.07, x1: 0.42, y1: 0.065 },
@@ -241,7 +365,7 @@
       m.className = "sky-meteor";
       const len = 36 + Math.random() * 20;
       m.style.width = `${len.toFixed(0)}px`;
-      heroSky.appendChild(m);
+      nightLayer.appendChild(m);
 
       let idx = Math.floor(Math.random() * lanes.length);
       if (idx === lastLane) idx = (idx + 1) % lanes.length;
