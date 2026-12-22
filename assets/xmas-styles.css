@@ -2006,7 +2006,8 @@ body[data-view="score"] .lyrics-alt-view {
 }
 
 /* Lyrics-Only View hides the score image and shows HUGE text cards */
-body[data-view="lyrics"] .score-primary-view {
+body[data-view="lyrics"] .score-primary-view,
+body[data-view="lyrics"] .score-primary-view-only {
   display: none !important;
 }
 
@@ -2482,7 +2483,13 @@ body[data-view="lyrics"] .lyric-en {
     max-height: 256mm !important;
   }
   #song-3 .edited-sheet-img {
-    max-height: 204mm !important;
+    max-height: 230mm !important;
+  }
+  #song-4 .edited-sheet-img {
+    max-height: 250mm !important;
+  }
+  #song-4-p2 .edited-sheet-img {
+    max-height: 238mm !important;
   }
   .sheet-qr-strip {
     background: #FFFFFF !important;
